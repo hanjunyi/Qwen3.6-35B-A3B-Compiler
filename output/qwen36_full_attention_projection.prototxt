@@ -1,0 +1,187 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "input"
+  name: "input::input"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "runtime0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "q_weight_load_param"
+  name: "weight_hbm::q_weight_load_param"
+  layer_param{
+    shape: [8192, 2048]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "q_bn_load_param"
+  name: "weight_hbm::q_bn_load_param"
+  layer_param{
+    shape: [16384]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xi4"
+  top: "mvm_f16xi4_step_1"
+  bottom: "input"
+  bottom: "q_weight_load_param"
+  bottom: "q_bn_load_param"
+  name: "accel_op::mvm_f16xi4_step_1"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime1"
+    offset: 0
+    relu: False
+    argmax: False
+    out_heads: None
+    ch_head: 128
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "k_weight_load_param"
+  name: "weight_hbm::k_weight_load_param"
+  layer_param{
+    shape: [512, 2048]
+    address: "hbm2"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "k_bn_load_param"
+  name: "weight_hbm::k_bn_load_param"
+  layer_param{
+    shape: [1024]
+    address: "hbm3"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xi4"
+  top: "mvm_f16xi4_step_2"
+  bottom: "input"
+  bottom: "k_weight_load_param"
+  bottom: "k_bn_load_param"
+  name: "accel_op::mvm_f16xi4_step_2"
+  layer_param{
+    shape: [1, 1, 512]
+    address: "runtime2"
+    offset: 0
+    relu: False
+    argmax: False
+    out_heads: None
+    ch_head: 128
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "v_weight_load_param"
+  name: "weight_hbm::v_weight_load_param"
+  layer_param{
+    shape: [512, 2048]
+    address: "hbm4"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "v_bn_load_param"
+  name: "weight_hbm::v_bn_load_param"
+  layer_param{
+    shape: [1024]
+    address: "hbm5"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xi4"
+  top: "mvm_f16xi4_step_3"
+  bottom: "input"
+  bottom: "v_weight_load_param"
+  bottom: "v_bn_load_param"
+  name: "accel_op::mvm_f16xi4_step_3"
+  layer_param{
+    shape: [1, 1, 512]
+    address: "runtime3"
+    offset: 0
+    relu: False
+    argmax: False
+    out_heads: None
+    ch_head: 128
+  }
+}
+
+layer{
+  type: "accel.tuple"
+  top: "tuple_step_1_0"
+  top: "tuple_step_1_1"
+  top: "tuple_step_1_2"
+  bottom: "mvm_f16xi4_step_1"
+  bottom: "mvm_f16xi4_step_2"
+  bottom: "mvm_f16xi4_step_3"
+  name: "virtual_op::tuple_step_1"
+  layer_param{
+    tuple_step_1_2{
+      shape: [1, 1, 512]
+      address: "runtime3"
+      offset: 0
+    }
+  }
+}
+
+layer{
+  type: "output"
+  top: "output_0"
+  bottom: "tuple_step_1_0"
+  name: "output::output_0"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "output"
+  top: "output_1"
+  bottom: "tuple_step_1_1"
+  name: "output::output_1"
+  layer_param{
+    shape: [1, 1, 512]
+    address: "runtime2"
+    offset: 0
+  }
+}
+
+layer{
+  type: "output"
+  top: "output_2"
+  bottom: "tuple_step_1_2"
+  name: "output::output_2"
+  layer_param{
+    shape: [1, 1, 512]
+    address: "runtime3"
+    offset: 0
+  }
+}

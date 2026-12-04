@@ -1,0 +1,241 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "input"
+  name: "input::input"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "runtime0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "qkv_weight_load_param"
+  name: "weight_hbm::qkv_weight_load_param"
+  layer_param{
+    shape: [8192, 2048]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "qkv_bn_load_param"
+  name: "weight_hbm::qkv_bn_load_param"
+  layer_param{
+    shape: [16384]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xi4"
+  top: "mvm_f16xi4_step_1"
+  bottom: "input"
+  bottom: "qkv_weight_load_param"
+  bottom: "qkv_bn_load_param"
+  name: "accel_op::mvm_f16xi4_step_1"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime1"
+    offset: 0
+    relu: False
+    argmax: False
+    out_heads: None
+    ch_head: 128
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "z_weight_load_param"
+  name: "weight_hbm::z_weight_load_param"
+  layer_param{
+    shape: [4096, 2048]
+    address: "hbm2"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "z_bn_load_param"
+  name: "weight_hbm::z_bn_load_param"
+  layer_param{
+    shape: [8192]
+    address: "hbm3"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xi4"
+  top: "mvm_f16xi4_step_2"
+  bottom: "input"
+  bottom: "z_weight_load_param"
+  bottom: "z_bn_load_param"
+  name: "accel_op::mvm_f16xi4_step_2"
+  layer_param{
+    shape: [1, 1, 4096]
+    address: "runtime2"
+    offset: 0
+    relu: False
+    argmax: False
+    out_heads: None
+    ch_head: 128
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "a_weight_load_param"
+  name: "weight_hbm::a_weight_load_param"
+  layer_param{
+    shape: [32, 2048]
+    address: "hbm4"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "a_bn_load_param"
+  name: "weight_hbm::a_bn_load_param"
+  layer_param{
+    shape: [64]
+    address: "hbm5"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xi4"
+  top: "mvm_f16xi4_step_3"
+  bottom: "input"
+  bottom: "a_weight_load_param"
+  bottom: "a_bn_load_param"
+  name: "accel_op::mvm_f16xi4_step_3"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "runtime3"
+    offset: 0
+    relu: False
+    argmax: False
+    out_heads: None
+    ch_head: 128
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "b_weight_load_param"
+  name: "weight_hbm::b_weight_load_param"
+  layer_param{
+    shape: [32, 2048]
+    address: "hbm6"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "b_bn_load_param"
+  name: "weight_hbm::b_bn_load_param"
+  layer_param{
+    shape: [64]
+    address: "hbm7"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xi4"
+  top: "mvm_f16xi4_step_4"
+  bottom: "input"
+  bottom: "b_weight_load_param"
+  bottom: "b_bn_load_param"
+  name: "accel_op::mvm_f16xi4_step_4"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "runtime4"
+    offset: 0
+    relu: False
+    argmax: False
+    out_heads: None
+    ch_head: 128
+  }
+}
+
+layer{
+  type: "accel.tuple"
+  top: "tuple_step_1_0"
+  top: "tuple_step_1_1"
+  top: "tuple_step_1_2"
+  top: "tuple_step_1_3"
+  bottom: "mvm_f16xi4_step_1"
+  bottom: "mvm_f16xi4_step_2"
+  bottom: "mvm_f16xi4_step_3"
+  bottom: "mvm_f16xi4_step_4"
+  name: "virtual_op::tuple_step_1"
+  layer_param{
+    tuple_step_1_3{
+      shape: [1, 1, 32]
+      address: "runtime4"
+      offset: 0
+    }
+  }
+}
+
+layer{
+  type: "output"
+  top: "output_0"
+  bottom: "tuple_step_1_0"
+  name: "output::output_0"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "output"
+  top: "output_1"
+  bottom: "tuple_step_1_1"
+  name: "output::output_1"
+  layer_param{
+    shape: [1, 1, 4096]
+    address: "runtime2"
+    offset: 0
+  }
+}
+
+layer{
+  type: "output"
+  top: "output_2"
+  bottom: "tuple_step_1_2"
+  name: "output::output_2"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "runtime3"
+    offset: 0
+  }
+}
+
+layer{
+  type: "output"
+  top: "output_3"
+  bottom: "tuple_step_1_3"
+  name: "output::output_3"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "runtime4"
+    offset: 0
+  }
+}

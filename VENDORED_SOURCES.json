@@ -1,0 +1,884 @@
+{
+  "created_by": "hanjunyi",
+  "upstream": "dlavm_simtool local source snapshot",
+  "upstream_revision": "3822d19508dc73a2d5c9e3804586ff6abe3003c1",
+  "scope": "compiler Python sources and CPU weight/FP20 support sources; no FPGA runtime, templates, weights, Windows DLLs or caches",
+  "license": "LICENSE.dlavm (verbatim GPLv3 text)",
+  "local_adaptations": {
+    "dlavm/clib/ffi.py": "Load local native source build through native.py; FP32_to_FP20 signature declared; no module injection",
+    "dlavm/clib/native.py": "New project-local Linux build/load helper; not an upstream copied file"
+  },
+  "hash_semantics": "original_sha256 and copied_sha256 record the import snapshot before local adaptations",
+  "files": [
+    {
+      "file": "dlavm/__init__.py",
+      "original_sha256": "b78ceca18d9c6942add1c2fa05a267bb7b144ced42076972a1eabebff8025180",
+      "copied_sha256": "bd6238be40d1a4eec53b3d3cb4018f8b182302c5a9a3146401014c947007dc4b",
+      "original_bytes": 18
+    },
+    {
+      "file": "dlavm/adr/__init__.py",
+      "original_sha256": "4de3ab9a976558046bddfb46a88cffe812afc8606fdf31373054ddbf401f24b5",
+      "copied_sha256": "b0d9b558264bf77ed2880ec0b954e837411f0b156f8fa9b4c3217a844fdee8ed",
+      "original_bytes": 66
+    },
+    {
+      "file": "dlavm/adr/attrs.py",
+      "original_sha256": "c2c06613706157a8ecc54843b617540042c195f8e6db39db0aabf09b21b97436",
+      "copied_sha256": "f1fba09e2934ee25bcb1797807cebcca5bba1682a232a480435bef5bebaf49fb",
+      "original_bytes": 175
+    },
+    {
+      "file": "dlavm/adr/base.py",
+      "original_sha256": "2622fc390094e69b30ae797b624c5aeb64b1a48ecae3da1fa6afb5135ddfbeed",
+      "copied_sha256": "e99f91712603153d542144344f8067758de4c973a563ab9a55b9d018f81b5569",
+      "original_bytes": 12171
+    },
+    {
+      "file": "dlavm/adr/op/__init__.py",
+      "original_sha256": "f5e646fec71fa302353d6c45bf9cda5ce9da16c3d8e152ad2d66f9c24d33d498",
+      "copied_sha256": "46e6a4d8efdff1e33eef6af0207979cd96c40f34280d38802258bd78093b2919",
+      "original_bytes": 105
+    },
+    {
+      "file": "dlavm/adr/op/_general.py",
+      "original_sha256": "6efcd2a52a8f3572ed29107d7c61909afae4bdaf2e740ee0422bcd3bd7ad4008",
+      "copied_sha256": "5b15c6b45f562e94da18fd85d2af57e9e5ef446af8b05ac419943d2905bafc55",
+      "original_bytes": 4133
+    },
+    {
+      "file": "dlavm/adr/op/_hbm.py",
+      "original_sha256": "4f44efccd5613e1d745c3e8819ed03cada643236e3f266a180e85eff6302dc52",
+      "copied_sha256": "50d176ff98463132a4cb746567924d985e6dc73100e4f8f01da9c9298cb3ed6c",
+      "original_bytes": 15386
+    },
+    {
+      "file": "dlavm/adr/op/_onnx.py",
+      "original_sha256": "36df740cc2efeef416b20a1fd292d8492e3b2c8fb4fc39eb1d0c30e0c3cb27b7",
+      "copied_sha256": "1047015929eed9609d90a7b7617a868332e9d541dc149424ca4577cfb9d5dcf8",
+      "original_bytes": 2341
+    },
+    {
+      "file": "dlavm/adr/op/frame.py",
+      "original_sha256": "8658e35cb812da714a4dfd7d54ceec5821347d80465aafb352e09e0e74217d4c",
+      "copied_sha256": "713e312fa99fb7a6a382d37087c8dae5415a04e2783d44bf9a9a9c3dc3dd0eff",
+      "original_bytes": 673
+    },
+    {
+      "file": "dlavm/adr/op/general.py",
+      "original_sha256": "55a0e77637b3ebb0b81f231692e1eb18759e637229cc965074aa3a9b43f1a9e9",
+      "copied_sha256": "8387f45cad84d1a9ba5da2245352c53604917f08cf49c87cb4020a597c8f03a4",
+      "original_bytes": 1864
+    },
+    {
+      "file": "dlavm/adr/op/hbm/__init__.py",
+      "original_sha256": "75a6aca21816e6207c8864e818d52ed624ade322b14c1ee65e1ca600a686cb9c",
+      "copied_sha256": "b90e6b45eda8a9b619397a3c4844e52505057c967394432cb316f1419adf4cd2",
+      "original_bytes": 38
+    },
+    {
+      "file": "dlavm/adr/op/hbm/_hbm.py",
+      "original_sha256": "0a0fd7ff7f461191803454667866fc815652cf34ba9b69a640ba21695ec687a9",
+      "copied_sha256": "f0ef89c900aaf46d619fbff361317ced20b303f4aa251ff12dc9764a93bd87f1",
+      "original_bytes": 15387
+    },
+    {
+      "file": "dlavm/adr/op/hbm/hbm.py",
+      "original_sha256": "2a0a35d92a052a170554cf39decfc86a80147b53d5616ffaf532f2e2454a7505",
+      "copied_sha256": "93267ccb90a6513557e39e7adbc6f6bbcf5de3836b3e53b248bf3eac55507270",
+      "original_bytes": 6285
+    },
+    {
+      "file": "dlavm/adr/op/hbm.py",
+      "original_sha256": "cd48497abd425448cadd49f03a65401af9a29c26367adfa24ec8179fe14f0504",
+      "copied_sha256": "ffecc3b0e3c9b6db0b0b2034c33b886c5abccf0dbd6f92228d356e04c2bb95f8",
+      "original_bytes": 5994
+    },
+    {
+      "file": "dlavm/backend/__init__.py",
+      "original_sha256": "7683b3eeac660640425fd67dabfdfe39e757b1b01b6f8474f24a0eac7a2a6bec",
+      "copied_sha256": "b90be6273877e48908631cff175a2d1847e7e48293b1abd410346d7896d57055",
+      "original_bytes": 22
+    },
+    {
+      "file": "dlavm/backend/aux_build.py",
+      "original_sha256": "a00be95dd56f22ebaeaaa6a4b6c8c449c187b2bc044c87c31b41126ae221b2d4",
+      "copied_sha256": "e82f731c7dda769e51652d6260bcdaa9a17f8d61758b4f2155a37e410a1fa598",
+      "original_bytes": 15590
+    },
+    {
+      "file": "dlavm/backend/build_module.py",
+      "original_sha256": "1aeb774ef3afcbd43d43a96896d5644d759263f14d259469e09403c34b15800c",
+      "copied_sha256": "d419df64663c91bbd439fc715c67de97bdbb7d6c965460aea0b162ca926d994c",
+      "original_bytes": 2165
+    },
+    {
+      "file": "dlavm/backend/compile.py",
+      "original_sha256": "f4fbdc752dd9442349ff6d1f21e17cc04221c9d1656f1cd98bf175cad270607d",
+      "copied_sha256": "aa4e6756675ee37d5e438e81e8137aab545fb2aff1b15c82f0dcb4b5de1014a4",
+      "original_bytes": 719
+    },
+    {
+      "file": "dlavm/backend/graph_build.py",
+      "original_sha256": "0bee7113ec15bc387a964ec8fdeb3fe37ce022bcf9846a6fde451b42e97271fd",
+      "copied_sha256": "6c4626221ceb05d443c2f53d3e231cfe21adc89387b5038693f3e95cce350e58",
+      "original_bytes": 16392
+    },
+    {
+      "file": "dlavm/backend/plan_memory.py",
+      "original_sha256": "134486f4fad4d10d9b5eebfa6a44b6caf7672fd6a2467c369abdbaa9531c7c2f",
+      "copied_sha256": "181e143ba8559bc71d6930a7794ee0549901c85013d677fa889d2cad03010e66",
+      "original_bytes": 9435
+    },
+    {
+      "file": "dlavm/backend/regs_build.py",
+      "original_sha256": "73deeb17a37d7e72e70d375acc8761495f6db098bcc34ec027e63dfa5fb755ac",
+      "copied_sha256": "89dd50e15351cccbabb093953ed548eb88ca62b34310a9b4cbfcaf76bbc12781",
+      "original_bytes": 7861
+    },
+    {
+      "file": "dlavm/backend/tb_build.py",
+      "original_sha256": "a4420d981678979ccfadb6c8f0aa0fc377a255c5531005580713063854bf0d62",
+      "copied_sha256": "c607bba136d431aed14276084e92df4ecee2591380acb5eda034866a02fd657d",
+      "original_bytes": 5862
+    },
+    {
+      "file": "dlavm/backend/visualize.py",
+      "original_sha256": "e040b647aa8ce86180cd0de4314076d15df336c13415f05fe407289d9a6d7a82",
+      "copied_sha256": "135fd1f06647b3efb234ef1109942cb2c4497c7eb1a37d8b26a6a9bd020c0862",
+      "original_bytes": 6740
+    },
+    {
+      "file": "dlavm/clib/__init__.py",
+      "original_sha256": "f14de699e233290d89cb1929279cfa59b166e6aebe8c2b6123edce49a488b3a9",
+      "copied_sha256": "c95c4ea1d95e7d9478fb7235b75dd91e69b31e73ffef46ba6d0cb95780861718",
+      "original_bytes": 18
+    },
+    {
+      "file": "dlavm/clib/ffi.py",
+      "original_sha256": "f0e3543805eaabdc9ec9cbb1a5c1e857828996119bd8cefbc22df9444481200c",
+      "copied_sha256": "d931051fc08661540b449ea2208191577bb4f98cecfffcd28fc3840443b45284",
+      "original_bytes": 8806
+    },
+    {
+      "file": "dlavm/clib/process.cc",
+      "original_sha256": "40d86047fd1f4e5234a9e4481f3db77c1b2a03c2d1d913dbd7cbe7b96fe8b07e",
+      "copied_sha256": "7d950c34b84ebec6d47fdb3f385a7b3f5c976cf15d37112dfa22136dfd212e6e",
+      "original_bytes": 39696
+    },
+    {
+      "file": "dlavm/clib/process.h",
+      "original_sha256": "1a11c85186b022ba5bca3408cb77b2eebc293f37e20689cf39e6dff47a357c89",
+      "copied_sha256": "be269a4112c666eb908c73ff1910a2982409849a847df0b4136b7cf5cfc178ce",
+      "original_bytes": 1456
+    },
+    {
+      "file": "dlavm/device/__init__.py",
+      "original_sha256": "7d3202d9742b84c35c716794e3d1ea903c73c6211a869d3c3011c8b1d77738c5",
+      "copied_sha256": "2252d1ac0332bfea4ed6e6697b439818a5287bdee596f502f4015f0b24fee5d0",
+      "original_bytes": 316
+    },
+    {
+      "file": "dlavm/device/base_accel.py",
+      "original_sha256": "b3778577794802620b70cc27eaa335ed0661c44e2e5974d9ecbbb0645f88b006",
+      "copied_sha256": "4cde42af67f07062d02bd9da773132fb705dd46cb3335a5b30609c71b25796f1",
+      "original_bytes": 126
+    },
+    {
+      "file": "dlavm/device/booth_accel.py",
+      "original_sha256": "621c8422f31c36b7559bf11576f701475c49f0a9c0cabc1caeab4efe26f082e5",
+      "copied_sha256": "f6032e8762fd8461aff674df2747111a9a6bc0456fae17afd682cebd5271eede",
+      "original_bytes": 928
+    },
+    {
+      "file": "dlavm/device/hbm_accel.py",
+      "original_sha256": "c106d8df511bb2734fd02443697088214bf3c4ee0d47b0b0301db17ee0b55e8b",
+      "copied_sha256": "d7474a997fb60680cd2bcf56c67cf6c81944f8b5da367e887007644101f93ee9",
+      "original_bytes": 6519
+    },
+    {
+      "file": "dlavm/device/ohbm_accel.py",
+      "original_sha256": "b75ac8a634c271bf9c080d68feccf9b02013a1869804a68d7fef6ce81d66fb50",
+      "copied_sha256": "7174ca75fc9a9bb349c423484c501608343b228a1581fcbeaaa8ca1d527d1915",
+      "original_bytes": 16341
+    },
+    {
+      "file": "dlavm/driver/__init__.py",
+      "original_sha256": "c8dc57d5d76217af0fff0a7241de007cd4de7ca65d1febfa9bcbef343131980f",
+      "copied_sha256": "30c4aed695ad187ae564e4322d107c945dce0b5df3e7ee9b668a21b4a1f4f71e",
+      "original_bytes": 65
+    },
+    {
+      "file": "dlavm/driver/_cpu.py",
+      "original_sha256": "02c038be1faef5d09495b3c8a0fb2570ba70e3693e2195b2621496ccf0d1f666",
+      "copied_sha256": "05c1aa2792c3b0a0dd12617bb9dd8cb691b376a367523f0dbc07518bbb174b21",
+      "original_bytes": 1876
+    },
+    {
+      "file": "dlavm/driver/_general.py",
+      "original_sha256": "4cb257681882f790717abda52e5d476d328aad47d65383b107435c99db900259",
+      "copied_sha256": "70a17711e36fbfbabd1c0085140f374113510f142289a79954e5a82963be1821",
+      "original_bytes": 766
+    },
+    {
+      "file": "dlavm/driver/basic.py",
+      "original_sha256": "1336c22f6b77ab6b737bd823fd2b98de3bb947bf203338804a041786e565169b",
+      "copied_sha256": "d8623f9f48204dc405c5e281a2d644ed0706042cee5607ab4d64a6868d03eff3",
+      "original_bytes": 6703
+    },
+    {
+      "file": "dlavm/driver/config.py",
+      "original_sha256": "24f4de0b9a17a2c8d263c5d4bd97650cedc01a93adb50ecbec70d0dd5cb4f641",
+      "copied_sha256": "13ef92132cf46e30be7fb9826bf4ea5b221736b8cb9b70f3f23836352f913515",
+      "original_bytes": 128
+    },
+    {
+      "file": "dlavm/driver/hbm/__init__.py",
+      "original_sha256": "92c0c132327bf1fafd2f32d6e114c79a58f8d8ec9fd818af872e464aa7542538",
+      "copied_sha256": "3e68b96bbc474404692d9a5c04638ccbde810cd57f5b706828233558408fad78",
+      "original_bytes": 2660
+    },
+    {
+      "file": "dlavm/driver/hbm/_hbm_driver.py",
+      "original_sha256": "0f6257b705584cad4f38d910cddfc094b572c0dd1319b66b6e92be350d259f4c",
+      "copied_sha256": "d3f99cffc4cfbea2b1e25d4c8559893298d4df338916ed0c94f7a93b24343e8b",
+      "original_bytes": 13326
+    },
+    {
+      "file": "dlavm/driver/hbm/_hbm_process.py",
+      "original_sha256": "911aa4704d1003a4a5f32c5100923cfe70ceac736274f61644783406f59f1274",
+      "copied_sha256": "7ea5549461262e82b234835a72c59f4455dbbcf51d26b21cd0f309327553e4bb",
+      "original_bytes": 1153
+    },
+    {
+      "file": "dlavm/driver/hbm/_hbm_testbench.py",
+      "original_sha256": "a0e720cb73c79b220b646f6288f98dafdcffb2ed065475740af1022ff2099628",
+      "copied_sha256": "f81ca8d03164ecfbd2de6bb416678d57f42d715c1d82d6539a3e5e989012490f",
+      "original_bytes": 13549
+    },
+    {
+      "file": "dlavm/driver/hbm/act.py",
+      "original_sha256": "ecbaf38895b24a731205d3434c9c233de2aa395d19ad3b21154dabdfc2f20878",
+      "copied_sha256": "93e0ddf76c8dd5e1c9ae6c4fb34283c4b2380f10d7947e86ed0592c8842e1a5f",
+      "original_bytes": 7282
+    },
+    {
+      "file": "dlavm/driver/hbm/dat2hbm.py",
+      "original_sha256": "e4f79c71fa2b2c586ab141608dc9429ddea3db54eb5ec747fc70b14ab7d506a7",
+      "copied_sha256": "110969388df180b56469551f53de78c8c9213320827989416dd6c4e7ec030ecc",
+      "original_bytes": 3515
+    },
+    {
+      "file": "dlavm/driver/hbm/eleminatewise.py",
+      "original_sha256": "5f11fe88a79ffdf39f176b70f260bf06f7bdfb4ff84ede37fce15af3d73c1a62",
+      "copied_sha256": "65c2d161f8b8d5b6caba4fc1f079bccb5e89cbf43ec4933e6fec454321f4a568",
+      "original_bytes": 6706
+    },
+    {
+      "file": "dlavm/driver/hbm/f2w_mvm.py",
+      "original_sha256": "42b6ff4cbdbde0f3498fc810e19991af7490ed2b44d908f899cd4db750d6608d",
+      "copied_sha256": "3ad87bef351153dbbcd27e38bb6e2b35acb98d40f8304aea4e1e14d7542e65a7",
+      "original_bytes": 4422
+    },
+    {
+      "file": "dlavm/driver/hbm/layer_norm.py",
+      "original_sha256": "1ee996a6830ad71a4115cc08d244d9428d2531928ac7f0c2b98fdeb52b2721e1",
+      "copied_sha256": "1db2191d22b350b16f0189a7d44699fbcc6ba1e03d91464ab78e68116460bb05",
+      "original_bytes": 8446
+    },
+    {
+      "file": "dlavm/driver/hbm/mvm.py",
+      "original_sha256": "e6822449507e063c6117ff7f5816d6c85a962e71253dd0e6d5a5f4126ef84774",
+      "copied_sha256": "23b4787be433a77b4656459308f3eb448bdbcec38bea9f0ef46b464606ac3250",
+      "original_bytes": 64173
+    },
+    {
+      "file": "dlavm/driver/hbm/mvm_after_f2w.py",
+      "original_sha256": "43591c1da03ee4eb59e86a7acf6fa9d5de587dd0b9609a33f58fba75e6c187e6",
+      "copied_sha256": "c771abf2481b2927c4cae4fe9ea68c5eddacd1dbb736816a4c30f5056c46efdb",
+      "original_bytes": 14990
+    },
+    {
+      "file": "dlavm/driver/hbm/mvm_after_trp.py",
+      "original_sha256": "4aa05aeea07e9a7614d0965c602211a26ffdf0d11da2ac5bac7be69a619d9607",
+      "copied_sha256": "8e597073d777d6b9152890f1b5704da0c7285369dc9b4971c118bb4965b13eec",
+      "original_bytes": 11728
+    },
+    {
+      "file": "dlavm/driver/hbm/pos_emb.py",
+      "original_sha256": "d8bbae66d1dab6a5a62e680261d13c621b6afe2d67a4beb865f9561241ca3531",
+      "copied_sha256": "01ef65cd0a3f1c8e710a901509a8518bc2862820e4769d89a58275400c5dcff7",
+      "original_bytes": 8486
+    },
+    {
+      "file": "dlavm/driver/hbm/softmax.py",
+      "original_sha256": "252b4e9df8adbc8b64a87e8dcc0f85ca78dbe7a2b9257aee0602776e32d8ddfd",
+      "copied_sha256": "5a4aceddbf456632553127c760715e2adff6786a5516e3822128291b380afc0f",
+      "original_bytes": 7348
+    },
+    {
+      "file": "dlavm/driver/hbm/trp_mvm.py",
+      "original_sha256": "010d5b0c5e5aea623955d271dcc37cbddcaa3ed93a7f0c331ea668bcddef8525",
+      "copied_sha256": "ac49e7f1742758af115557bd78494c2e0ef8e425921eb28e1474135800304b57",
+      "original_bytes": 4532
+    },
+    {
+      "file": "dlavm/driver/hbm_ir/__init__.py",
+      "original_sha256": "7cb70ffbfa9145287ab1dd7e691a434a8b819a417da5021b9abc774a44722ff3",
+      "copied_sha256": "ba463e5a9cb832959ea02bd84811c023addcad8d87ca2c86732671e6eb47970c",
+      "original_bytes": 203
+    },
+    {
+      "file": "dlavm/driver/hbm_ir/_hbm_compute.py",
+      "original_sha256": "2bcbe3a457e664c04b9eb0925e4a9553600a4e63685bcf3372130b219e879496",
+      "copied_sha256": "695c6446f5e3e7a4cf776d7f24ab8f60a62043a3d506626c79c8e124c9b7eec5",
+      "original_bytes": 11523
+    },
+    {
+      "file": "dlavm/driver/hbm_ir/act.py",
+      "original_sha256": "ad639c319a889e818eef8be09cdf1c9a5ec9f601b8eeb1d5c48f9c47a4e1956e",
+      "copied_sha256": "d5e134f12ea74af7fcca5425fd9a923d55d4dae858ef7a9f5eefd55b3dabaf47",
+      "original_bytes": 3285
+    },
+    {
+      "file": "dlavm/driver/hbm_ir/atom.py",
+      "original_sha256": "68f12e065d11d32c9dfda2115db1049561a8aa89aa30c68762cdb16d0b676dc2",
+      "copied_sha256": "a09ec947bccbe1ba11f09aca92d53a133e5c8f3db180d6ad778e47f655b36342",
+      "original_bytes": 4254
+    },
+    {
+      "file": "dlavm/driver/hbm_ir/dat2hbm.py",
+      "original_sha256": "e969df37aaa52913b6ea4209ab87cbdf03b32d7a3720198fe12c792768c8c344",
+      "copied_sha256": "c09c2584ba3fbc92ab66110abac31d7a3dcc5b14b15d576445a877547b925ee3",
+      "original_bytes": 5557
+    },
+    {
+      "file": "dlavm/driver/hbm_ir/elementwise.py",
+      "original_sha256": "1536389c57924cffd450d4f4f3a2fa2fdb79a44387314bd103c8efa261762875",
+      "copied_sha256": "f352505c77e14a7f5c78242dcbb010e1e7ac53d131998dbfab0a54208a6e8126",
+      "original_bytes": 3256
+    },
+    {
+      "file": "dlavm/driver/hbm_ir/f2w_mvm.py",
+      "original_sha256": "9c317d348c85084cb643f3ea198178e136a0c8c02dd034bc35849adfe76f3702",
+      "copied_sha256": "4537dd3ecbf9ac952f6760724a1e291b246422ab67cd738fbc23eb364543dc4e",
+      "original_bytes": 7727
+    },
+    {
+      "file": "dlavm/driver/hbm_ir/layer_norm.py",
+      "original_sha256": "8adfe812cd3d90bf7ed86fce58920dac3ffee0987ebb9559e47b33eb696a866b",
+      "copied_sha256": "0f3dec0c739d0f7668484d2600b11c00c7ea257ea3d72e1d7e047c1d0526cce4",
+      "original_bytes": 3667
+    },
+    {
+      "file": "dlavm/driver/hbm_ir/mvm.py",
+      "original_sha256": "838b3fcdf780ead347c509229ba64ca72a2f3d361d94fecf18e6cf184409e919",
+      "copied_sha256": "86251da10761d77fc89cdc7cd6f787af9e8e146d7493cc2c0a32e46b1b63fb9e",
+      "original_bytes": 14107
+    },
+    {
+      "file": "dlavm/driver/hbm_ir/pos_emb.py",
+      "original_sha256": "c141f4471e6e7968374af5a4d2b130716aa39362e00fe2a3824f337a2377a862",
+      "copied_sha256": "2160255e168695745a3d8dd2fc0ab035d87bf40c83ae4e818313a8c32faa1e25",
+      "original_bytes": 3598
+    },
+    {
+      "file": "dlavm/driver/hbm_ir/softmax.py",
+      "original_sha256": "b9318e54dd4f6e279bb22e71cbd12936e64d298ba24d279b1053c976237171e3",
+      "copied_sha256": "a28dcb13917720388c1b54bfd90aaeb1bc9c3aa5fb2ac593d5e6dc53ca6a6f69",
+      "original_bytes": 3437
+    },
+    {
+      "file": "dlavm/driver/hbm_ir/trp_mvm.py",
+      "original_sha256": "120e0f31513b9d66e2f3f62011c6c9ed07f7ffabab931f097e79bd57cb2818bc",
+      "copied_sha256": "c03740179e9526e59906da558a8296b4f2df47c1078b838e508abf7d6c5820f0",
+      "original_bytes": 8005
+    },
+    {
+      "file": "dlavm/driver/ir/__init__.py",
+      "original_sha256": "e2f38dbeac1266f4d09f8926ca31ab20fd537462a5d55e6f3851f42d818a9550",
+      "copied_sha256": "0a7c3d48836dbe03fc9ca5eb931b5d8eb3ebcbe7da8db676e5c59d2fd6a8e37b",
+      "original_bytes": 77
+    },
+    {
+      "file": "dlavm/driver/ir/base.py",
+      "original_sha256": "b57f133f05e181fffbb55d32e3124faa8e8f152add2c223c01ccc7b21e7a3d18",
+      "copied_sha256": "3872b466f3d2dbc20bc0e8b97ddfc78c1d7c026719f9ff9a544de5465c4175d9",
+      "original_bytes": 11709
+    },
+    {
+      "file": "dlavm/driver/ir/functor.py",
+      "original_sha256": "1fcc4c37d414b83c18f888108a87c8c445125a9b496cd68a62f88cc3531115fa",
+      "copied_sha256": "f14902cbebf37a2a5a8bbd6985fe63c72687b74590f702a53489f99ac6021681",
+      "original_bytes": 8179
+    },
+    {
+      "file": "dlavm/driver/ir/rewriter.py",
+      "original_sha256": "69eea102afbf62761088064208b929ac75b189b72a985cf38be3ad768ac05f06",
+      "copied_sha256": "77e9ff25703879e47b7009116bcfacfbb7da6f0fb707344626041c2844fcd0ac",
+      "original_bytes": 5339
+    },
+    {
+      "file": "dlavm/driver/ir/visitor.py",
+      "original_sha256": "4da7e7bcafe6227650bc4dd57cce7bd0435eff952a5de70648e28d804c2f1d2b",
+      "copied_sha256": "63937f652527142e98a252a92688e9ac30c7888b4a17220744deafd395c018e5",
+      "original_bytes": 3242
+    },
+    {
+      "file": "dlavm/driver/op/__init__.py",
+      "original_sha256": "e661464c400c78768f359d297828e2db836acc507649171aa280153a386850df",
+      "copied_sha256": "aa23170c1fc195818302fc181ea2fd37a6e5e89738d41aa56d6559a627823c39",
+      "original_bytes": 52
+    },
+    {
+      "file": "dlavm/driver/op/generic/__init__.py",
+      "original_sha256": "9acebd9e703dd54181c23586b5197eadca0d04c22742f8c756d65ef072d5090f",
+      "copied_sha256": "3ca35fe6e2e998b871035d1a718eb13a6bddd5c12c430ced08c636f4e44c034a",
+      "original_bytes": 22
+    },
+    {
+      "file": "dlavm/driver/op/generic/compute.py",
+      "original_sha256": "c4967a4fe2cba950977d42db7ae2262bcd8ada5e80dabda3d2b64dece513be07",
+      "copied_sha256": "6f50e9d66dfccd0617e6a6d10a9d98ac4e7d0443765f5a4aeead64bac29a4aca",
+      "original_bytes": 2164
+    },
+    {
+      "file": "dlavm/driver/op/nn/__init__.py",
+      "original_sha256": "74f6dcd23b8f57df09475a8cf7b1547cae6806cda82391115d2413d43e531cb0",
+      "copied_sha256": "e913982b6fd20588b9ab35ca41b378e3147ddc74d434d6457e48928df4115143",
+      "original_bytes": 19
+    },
+    {
+      "file": "dlavm/driver/op/nn/ohbm/__init__.py",
+      "original_sha256": "ed117fba27a925dafa0c41a2611ff9b71269c10e551ad807bb2b9a5cb1b63704",
+      "copied_sha256": "ac1ed3f6c1a7ea80b720096e6def3decffc4744448cc001288f661943fac1c01",
+      "original_bytes": 59
+    },
+    {
+      "file": "dlavm/driver/op/nn/ohbm/activate.py",
+      "original_sha256": "9029eb1941d44a0c8133e4199f50120310c5808a3c2aa8cecaa3fb79e9802ede",
+      "copied_sha256": "be5deddef68e37fd9e67dc12ab68dc49ac34583cc85ff97933a4b8312791b493",
+      "original_bytes": 14237
+    },
+    {
+      "file": "dlavm/driver/op/nn/ohbm/atom.py",
+      "original_sha256": "a667e5b53831159ec57ba8b694545158f0a9662b8374fe827368334f9c9dec96",
+      "copied_sha256": "67953dee4fc520dbeb3d41d031ed5028c6578d068f9df40970567e0c2173850e",
+      "original_bytes": 1597
+    },
+    {
+      "file": "dlavm/driver/op/nn/ohbm/aux_cfg.py",
+      "original_sha256": "233bcf1cbb6375821fb3a8ca9af62eec9d703dcd8e46d527cc68e279a39da599",
+      "copied_sha256": "fed35859958723135fdc91c282c92a2a25076420f6979f4f470196414e030d43",
+      "original_bytes": 6583
+    },
+    {
+      "file": "dlavm/driver/op/nn/ohbm/compute.py",
+      "original_sha256": "c3860a93e33baa84c4528216f1d255b7f78dfd350225325c471040891147a545",
+      "copied_sha256": "5322b5b57fc7ab2cade5bb3d0510e0348ffe55a22812557b2bcb1adfa548124a",
+      "original_bytes": 5872
+    },
+    {
+      "file": "dlavm/driver/op/nn/ohbm/elementwise.py",
+      "original_sha256": "bd9ec83aea9a176b59c32a262c742b89dc9289078a652614c9ac5ce95d871260",
+      "copied_sha256": "2e6adba35f724e87eb129a80f4c418602b4f8c1fb364c1c1ce2f9aaa362d6a08",
+      "original_bytes": 16565
+    },
+    {
+      "file": "dlavm/driver/op/nn/ohbm/kvcache.py",
+      "original_sha256": "81c980ad28d516f7b02dc9392c028be72cca4399c56e2ea8e7d40b6898c3fc81",
+      "copied_sha256": "a883cc67481e6506c68c46aebe58dde7a9545b26f24f782a9946f1f75c16cdc0",
+      "original_bytes": 13486
+    },
+    {
+      "file": "dlavm/driver/op/nn/ohbm/mvm.py",
+      "original_sha256": "2400c127f8c36af1ca0ae89202b9b6f548e1f878705cec909eaee5db0cee353e",
+      "copied_sha256": "f3a8b32c7967b25f533226be8504287e05a3f6eba2d5b753b6912e324828b398",
+      "original_bytes": 123237
+    },
+    {
+      "file": "dlavm/driver/op/nn/ohbm/norm.py",
+      "original_sha256": "69be6228bd1226807187c864c8dec7e42b3646560ea1e6bc97f475d59c53b0bc",
+      "copied_sha256": "4dbff1d6347f78ff86094d659e2ece033fdeef4ae914798635c18635afebf2db",
+      "original_bytes": 20471
+    },
+    {
+      "file": "dlavm/driver/op/nn/ohbm/rope.py",
+      "original_sha256": "431fb059417336c6191cf5e8242d7d9c9d68a5a59fbcdf2542b3e001fab1f25b",
+      "copied_sha256": "23113a5225732abffd8b3aceaaca9bf0ff877fd373a50c6caef5be7224471aa9",
+      "original_bytes": 16610
+    },
+    {
+      "file": "dlavm/driver/op/nn/ohbm/softmax.py",
+      "original_sha256": "4f53f0308af8b0e6d8e2fa822a571d1f2af35a118f37e1974e7501dc0127e8e0",
+      "copied_sha256": "2c0a4a6254b9affe2049bd1034922fbecd5e0ff57cd3b79fc66188b017d7c2d5",
+      "original_bytes": 14452
+    },
+    {
+      "file": "dlavm/driver/op/nn/ohbm/testbench.py",
+      "original_sha256": "ff56bed5e5973a0c5aa0ced002e425532cb1c5d45d467b1c8489a6ed0deb9983",
+      "copied_sha256": "07a76675d0f29ce9c9be6fdfd3600fe4eb8d70110c36633deb5a6a7f1b2a7b86",
+      "original_bytes": 32468
+    },
+    {
+      "file": "dlavm/driver/op/special/__init__.py",
+      "original_sha256": "74f6dcd23b8f57df09475a8cf7b1547cae6806cda82391115d2413d43e531cb0",
+      "copied_sha256": "e913982b6fd20588b9ab35ca41b378e3147ddc74d434d6457e48928df4115143",
+      "original_bytes": 19
+    },
+    {
+      "file": "dlavm/driver/op/special/ohbm/__init__.py",
+      "original_sha256": "e995ec2a88f477ee3c1bc52eaa9b9dfb63e30a6fe94b05463ea88308ad895e7d",
+      "copied_sha256": "05c9418760849588c81707861dc1433bb904abd0d82b17899c82d9600645f009",
+      "original_bytes": 33
+    },
+    {
+      "file": "dlavm/driver/op/special/ohbm/compute.py",
+      "original_sha256": "027a33b53deba5366f6a3504083b2f8e60845a7609535f930b7ddf5b021e2886",
+      "copied_sha256": "c9c440ce4daba248fc85ec1bc0aa2a7647cce43bf2546c6af6f66032c0003652",
+      "original_bytes": 534
+    },
+    {
+      "file": "dlavm/driver/op/special/ohbm/tasks_glm_pos_emb.py",
+      "original_sha256": "08760715e0795dc336f05e7d16f06fcbe1c12c5cc7c0378c88ac6a153074403a",
+      "copied_sha256": "105b0b8f79a04641ede0ec4857c53d0e7e58b7a1a3e6bd557f2cebf6cc776eda",
+      "original_bytes": 5780
+    },
+    {
+      "file": "dlavm/driver/op/special/ohbm/testbench.py",
+      "original_sha256": "b20eb8175f422c059cf498f516eac8ef82467a9e02bce41b0286311d07d49eb9",
+      "copied_sha256": "d9c5f3b868636b6d279be7207885c47b8386b06891eb02fed599472401bdfd9f",
+      "original_bytes": 1986
+    },
+    {
+      "file": "dlavm/driver/sparse/__init__.py",
+      "original_sha256": "fdaca4fd318f800eee0af4658f61735d39f63cc8cc3d062165be98e808f3678d",
+      "copied_sha256": "c1dda40e894521254b3e2dc93f71430e371e7b011445ba0601cb6cf022e64608",
+      "original_bytes": 108
+    },
+    {
+      "file": "dlavm/driver/sparse/_sparse_driver.py",
+      "original_sha256": "8ed096311c92c28a06b54bee4785b4481e7b9bf27521f3e16feaa1658b850cfb",
+      "copied_sha256": "14f20b5d7022caf8c784f2038d9f16c9fd6bfdbf305a86ef16752b0ed1da8999",
+      "original_bytes": 161
+    },
+    {
+      "file": "dlavm/driver/sparse/basic.py",
+      "original_sha256": "c79c1d4c40fce4fac6c94979c2a083e58d1e895c76288433479c0495877c7776",
+      "copied_sha256": "9b0bfc267dbbe33251cb342d10ba20fa6e1c21a7a6ee763270e54ce62953e83c",
+      "original_bytes": 1510
+    },
+    {
+      "file": "dlavm/driver/sparse/conv.py",
+      "original_sha256": "25c4add720a229758cb4a4615811acff697da0d95814b632fa9632929dabe28d",
+      "copied_sha256": "35cc49ccdfa753f04cd5b895324028958cf7b350f57189b892f0c98aada62915",
+      "original_bytes": 11019
+    },
+    {
+      "file": "dlavm/driver/sparse/sparse_conv.py",
+      "original_sha256": "af6f56bc51632ec6848eb03a4b9ceb60f4e1bbc482bb82d3a2e24dbf1e343ca1",
+      "copied_sha256": "40a093d4e5e21c677f5335d8020e42d79e262a1428293dca0e8afe9d2384c4e4",
+      "original_bytes": 13928
+    },
+    {
+      "file": "dlavm/driver/transform/__init__.py",
+      "original_sha256": "86ba5972dfda303a86c87d197b5bc66fa4289ccaf18c715756509a2cfe454372",
+      "copied_sha256": "3d05cd2ceee54c1db6a9a186617859881b66317be0e40941522a6417b7baf88a",
+      "original_bytes": 327
+    },
+    {
+      "file": "dlavm/driver/transform/add_debug_sign.py",
+      "original_sha256": "0c395577394e1ccfba709c85a3bf9fc2fb9a882238b0eb91cf0693c512a2a6e0",
+      "copied_sha256": "cb41486497c5073344f7b5ec3f132301f1eee35b83a17318017a9bf63431a77f",
+      "original_bytes": 1150
+    },
+    {
+      "file": "dlavm/driver/transform/dead_code_eliminate.py",
+      "original_sha256": "acbb6a6298b669744c87c6552c11acacdb812293f14a05e331e97137c08dddcf",
+      "copied_sha256": "cf88151ff17ec79d2037e2d57b2c50f45b10e39b4be2330a2169e61380e83436",
+      "original_bytes": 1897
+    },
+    {
+      "file": "dlavm/driver/transform/fold_constant.py",
+      "original_sha256": "28ed5fa64acb60ca21ce80f90d2ade1cfe03d31641f3ec0eb4a39c8518596e7f",
+      "copied_sha256": "dd3c56dd132c66914767dd3fd94795c0b061ba6e4cdb3f8d26914c893931e862",
+      "original_bytes": 2683
+    },
+    {
+      "file": "dlavm/driver/transform/get_subir_from_vars.py",
+      "original_sha256": "9950ccfb6e489ed082330db1bcda48a25b242b56fd515e38cf88cbbd9b2ba65f",
+      "copied_sha256": "a3a4a44e36d896703743b082ada8f8df4ef9dd3f34bf96ec1a8362c66749a573",
+      "original_bytes": 3439
+    },
+    {
+      "file": "dlavm/driver/transform/infer_args.py",
+      "original_sha256": "4220b07c769a7d6e386f54bbb997c807a482f2bf6a7a2d233b8dedcbd9ee81ef",
+      "copied_sha256": "94e5ddb1be9eb0134f67852ba2bd3df219586167feeb9d420d2f5882a368f9fd",
+      "original_bytes": 2225
+    },
+    {
+      "file": "dlavm/driver/transform/loop_simplify.py",
+      "original_sha256": "9a031fa06052ee70dc1eba9c5be22909329519b6e83d73fb63623050e603c497",
+      "copied_sha256": "533fc4ba7e3f33af64f45ad74bef41421e167878efd353474fe1c58921d37559",
+      "original_bytes": 2028
+    },
+    {
+      "file": "dlavm/driver/transform/sequence.py",
+      "original_sha256": "d0d7ea539044d4a9d181e32c21d7cf95d9292e971dca51f8df5ed232e2321c3e",
+      "copied_sha256": "fb9479a604abc74d8e3531499b6e343b4e4bcc405a6009d27e7c618cecc2626b",
+      "original_bytes": 330
+    },
+    {
+      "file": "dlavm/driver/transform/serialization.py",
+      "original_sha256": "9847b94275e76fc600737ca7ae79113d8630be644d91931fbe9fb6471f6edad0",
+      "copied_sha256": "82f53b743d434fd827d9db6b42d13b61338208f52d0dee30fe9906a216db76d9",
+      "original_bytes": 1009
+    },
+    {
+      "file": "dlavm/ne/__init__.py",
+      "original_sha256": "d0b7efb37da73fdd9541d9dcd5a5f5e0db239525ca4a0c24b636a48121b63d0b",
+      "copied_sha256": "a2be56d3580b0465bcb4b2eabf00c3054f8dfe09b58553e87feb043a25bcdc6d",
+      "original_bytes": 104
+    },
+    {
+      "file": "dlavm/ne/expr.py",
+      "original_sha256": "b1bad2cb523a04fcfe0343ab0eb32756ce48185da2bfac6d48eb2453a5d01697",
+      "copied_sha256": "ce9a99982787c86cfe916d4ed98f935929c9f612914292088111fb34aec8c3d1",
+      "original_bytes": 14972
+    },
+    {
+      "file": "dlavm/ne/operation.py",
+      "original_sha256": "874b8009695789f1b4ab2c2dc8be82766b1927afa02ff7626abb034659a2e0cb",
+      "copied_sha256": "2ddf45aecc43ef080087e56f93b87f99426cdb87c9f92bed83f97797155756db",
+      "original_bytes": 2908
+    },
+    {
+      "file": "dlavm/op/__init__.py",
+      "original_sha256": "68656caf2234d6bbae6db2de5e2a5625fc8c5925f57593dc0bbb4bf41c6a74bf",
+      "copied_sha256": "1c829464066ff6618235dcc125facf8694bdb5de837d6ebbec13338be223eaf5",
+      "original_bytes": 63
+    },
+    {
+      "file": "dlavm/op/generic/__init__.py",
+      "original_sha256": "3fdb02a3ade0c034987fec8126f2880b0eaa3cf40909f83bbba38f26b160f1cf",
+      "copied_sha256": "2aa123c8f5c1a682dd6aca700ed3a252fb395e9078e5109cdee1f99054f72fd8",
+      "original_bytes": 65
+    },
+    {
+      "file": "dlavm/op/generic/_generic.py",
+      "original_sha256": "530e91d55887d95fdd5a29fa23456404b12fd528b083d12fa07ce4ab64fb5e2d",
+      "copied_sha256": "c8b72e903ff2d16c01ebfc4bfcb29209a4d2df290d9a9a16acc9283e3f3b7b43",
+      "original_bytes": 3889
+    },
+    {
+      "file": "dlavm/op/generic/_ohbm.py",
+      "original_sha256": "f7e4281976e5d1b0048cf86cf7a6be51570014b17047c6d8ee8bfc2937b41ff7",
+      "copied_sha256": "5e26c75db9109a0d51c5787e0c8069c9ac4ee68c93fc91544e9465eec5291620",
+      "original_bytes": 4133
+    },
+    {
+      "file": "dlavm/op/generic/_ohbm_annotated.py",
+      "original_sha256": "c1189a436a24362826f5e3add9e0597bc9e7d103093d2e214aa406cdd395f183",
+      "copied_sha256": "925a24fb40d8031815d369ce9d4c19a8c54a8da00f5ffe5725289b7da7c6e3f7",
+      "original_bytes": 7189
+    },
+    {
+      "file": "dlavm/op/generic/attrs.py",
+      "original_sha256": "fb4658a5ea000b25b94601377d6acc060a4bc200455e59ba9312f3a7297fc6ec",
+      "copied_sha256": "69ba4fd20f1723467af4072958f51e360c4e19ef30ae650d23732874e9d43a3c",
+      "original_bytes": 32
+    },
+    {
+      "file": "dlavm/op/generic/generic.py",
+      "original_sha256": "db4a9b31cc454ada663bc4eb813163036c53037fc80e03ec4f64e4134293770f",
+      "copied_sha256": "d2d3c6388a925f985d6bc0da11cec82c04316b2706b0b88ef4c64b30c94856fd",
+      "original_bytes": 1936
+    },
+    {
+      "file": "dlavm/op/nn/__init__.py",
+      "original_sha256": "ea017c0d2c30cb8297b6f8904025b99651a096cdbdb7b807a070f69bdfbe86be",
+      "copied_sha256": "905e51a069df33791aed87e159dd8e5afe9996331bc20c0bd2becaf6028b33a1",
+      "original_bytes": 18
+    },
+    {
+      "file": "dlavm/op/nn/_nn.py",
+      "original_sha256": "328c03bb712ad25c902ef8c0d7a8ec3d1da6e63ab09fbb2b62ae086d1b1c9d71",
+      "copied_sha256": "45cde3da11d448dc01d08035df460f57147a8cda9031c32c2450ca7d4c30a140",
+      "original_bytes": 14953
+    },
+    {
+      "file": "dlavm/op/nn/_ohbm.py",
+      "original_sha256": "820cbb874d0ffda62f42a18c29f56d56e2012b1d9131df4b04e6450957197163",
+      "copied_sha256": "c73a84d9296a935fe85688fb82c8320871fecd318489b4a4cd053532466bec87",
+      "original_bytes": 15673
+    },
+    {
+      "file": "dlavm/op/nn/attrs.py",
+      "original_sha256": "7ff1bd0253a47f8d412be67f0fb8b69143c2b5a425529d29bbd2ebe4adc5719a",
+      "copied_sha256": "80f0e6e4eca77d0af490102d552545407f3d2f0a7a86cd227391e35e3507fcda",
+      "original_bytes": 2179
+    },
+    {
+      "file": "dlavm/op/nn/nn.py",
+      "original_sha256": "ff76eeefff0c9625315fe893eb8baf581a416fd41bdf0aa29e21f1bcb09db3cf",
+      "copied_sha256": "5972d24bdda77643a54b34b9ac36f07f1e291ab900a4274057670e0efee63546",
+      "original_bytes": 3006
+    },
+    {
+      "file": "dlavm/op/special/__init__.py",
+      "original_sha256": "0c477de07e1a77324027d7e3ec116905252c709a2568f20755b9a51a6477d944",
+      "copied_sha256": "1683092b824f44a96d9cb721eb0070d193e0809714f9ddc87552df1da870caf1",
+      "original_bytes": 26
+    },
+    {
+      "file": "dlavm/op/special/_glm.py",
+      "original_sha256": "c76ff80f2021299b782f19fea88c38175cc0e370738aea7d6215dbe474ba408e",
+      "copied_sha256": "13b6061d908c226dbfc131922c62da20ff1ca8a8dff26816e4cebd9492d99ece",
+      "original_bytes": 755
+    },
+    {
+      "file": "dlavm/op/special/attrs.py",
+      "original_sha256": "82877090f98405bc9fe1e4503925d2822a82cd6c6765c30038c20d645229bb56",
+      "copied_sha256": "61fa8eebb4e85fac312237bb73e9a0ec172d345e46eac6da0c378d4919d06ac3",
+      "original_bytes": 30
+    },
+    {
+      "file": "dlavm/op/special/glm.py",
+      "original_sha256": "b1e22134fe170ca39f4cdade490c3f52a3eedc93686a2889100edd0d7bda9ea4",
+      "copied_sha256": "0ca619df2c1b1fd296136ddb6cce513bbb193258d151317ce886bcd5053b3c12",
+      "original_bytes": 173
+    },
+    {
+      "file": "dlavm/target/__init__.py",
+      "original_sha256": "ec611eb7084082ee8b13e0825484f39230b9731e4e55c08c727ad76b56c4aad6",
+      "copied_sha256": "b1f2d71913a63ce101faf3626164ec50d66fca7f743d8f953890a04ada7d9d32",
+      "original_bytes": 116
+    },
+    {
+      "file": "dlavm/target/codegen_base.py",
+      "original_sha256": "70beb675f77cbfacfc62edca0d7d748a1dfe662a608a68be4534846bc371579e",
+      "copied_sha256": "b7abd31067da5346b623022074b07f4b5231a29f2d221aaad865bc8e8c8993f2",
+      "original_bytes": 2064
+    },
+    {
+      "file": "dlavm/target/codegen_h.py",
+      "original_sha256": "b0dcc47785c527448888105400b9c893ed05fa73497b131f9b8a176b9f3e5e90",
+      "copied_sha256": "f0a7d19e0a426db1c2f20bb73486831a8a00d8a18a0fa7de927878c25df44a96",
+      "original_bytes": 7638
+    },
+    {
+      "file": "dlavm/target/codegen_json.py",
+      "original_sha256": "a99c11a5e247339b72980027b73c69513759a0ed63d83ddd0a22b70e8df8d8aa",
+      "copied_sha256": "c0ed24833a05f4a21018446cd8d135e69b75dc73426c14c236454d57236a6711",
+      "original_bytes": 12118
+    },
+    {
+      "file": "dlavm/target/codegen_v80.py",
+      "original_sha256": "f12f9fbf5cb349b1a97a1f09c2409d72225e691b6d0fd68779b35985bd52fc78",
+      "copied_sha256": "585b6672df63ae88c87235e9a7243576c13b2b1f0be399ab90ee594af3a81d47",
+      "original_bytes": 1433
+    },
+    {
+      "file": "dlavm/target/targets.py",
+      "original_sha256": "da4e5989fef466e12d0d0702aab08a16222f3714716a766ef484907e946dfe73",
+      "copied_sha256": "1c31cf7a22084597ef33f1348a2a2436bd5995f6cf8ad173b84e22b5f52a0f2b",
+      "original_bytes": 38
+    },
+    {
+      "file": "dlavm/transform/__init__.py",
+      "original_sha256": "f2518b05952d84a955602e526feea6bdd54d63bfd4715a24e23c6ac1872ece9c",
+      "copied_sha256": "2e674666ad3e798f4754b24151384ce9b22b745deffbe0438f8581b37e039261",
+      "original_bytes": 260
+    },
+    {
+      "file": "dlavm/transform/eliminate_reshape.py",
+      "original_sha256": "3ef0fde67887afdb8f3e74388e7362c2b67c16a7a13f6f422344c56ee5b33e52",
+      "copied_sha256": "d8ab6152c84ab0aa5ec4fc307de5ec78c02fd3026be133754337bc61fea646ed",
+      "original_bytes": 2249
+    },
+    {
+      "file": "dlavm/transform/fused_lib/__init__.py",
+      "original_sha256": "687d4e789e341d6e75af41da5b7a7496fa7abd54c6526fecd6bfdafbc5127a56",
+      "copied_sha256": "efba6f6dddb67a1ee014c82b6f55a9e51d9b1bc20d9d1644c919c43516b1bd0b",
+      "original_bytes": 62
+    },
+    {
+      "file": "dlavm/transform/fused_lib/general.py",
+      "original_sha256": "31e5fa288a5edd32d2ea4ee73ee978d8ddc9422c40332f26c71b40a130048e92",
+      "copied_sha256": "02c1b0ea8ad2790f028ac632e9c183005543f15e98a637735dd17852d5443637",
+      "original_bytes": 681
+    },
+    {
+      "file": "dlavm/transform/fused_lib/hbm.py",
+      "original_sha256": "d0dbd10166ce09f5afe37ca0fccde6f73c8eedc0d0fd0cbde8084b727f1d82de",
+      "copied_sha256": "f4a678d8160f28e4778766bcaeb949a51cc4e3001f9caeb21606d5cce728ca46",
+      "original_bytes": 2855
+    },
+    {
+      "file": "dlavm/transform/fused_lib/register.py",
+      "original_sha256": "16135a7568907c775973ec58ffba04e993ea84170302687766e535684d10573a",
+      "copied_sha256": "1a131a553de053e0600b15c810650e4d6f87becce250ab1331b5a0413c5f8734",
+      "original_bytes": 2483
+    },
+    {
+      "file": "dlavm/transform/fused_ops.py",
+      "original_sha256": "b1fa00be3b1856848629c85d9018a61a53426a1a7ea4a630ccc136e1dcbac04a",
+      "copied_sha256": "5f1e1b21791f3c8ed824926645ba3214b63a5f52e1adb6490735fa23030dd7ae",
+      "original_bytes": 1082
+    },
+    {
+      "file": "dlavm/transform/infer_type.py",
+      "original_sha256": "f25e2cf3b1ac446aa0018d1c61e7d1a91d50e617c4e5b0dca24625db5077bc39",
+      "copied_sha256": "6782f4477d8f51d38df84eac326a9edb8be97692ef920947308ed34f53b9f1f8",
+      "original_bytes": 2978
+    },
+    {
+      "file": "dlavm/transform/offline_process.py",
+      "original_sha256": "b96c778157f42aefc2fded5eb3c722ace6210dc8024c507c1b4f89842986281e",
+      "copied_sha256": "ddfbd42c7fc0b28464a58bc8a403014c6fce07c4dbb994c53429e89740889b9c",
+      "original_bytes": 1412
+    },
+    {
+      "file": "dlavm/transform/sequential.py",
+      "original_sha256": "35c423b18d6f35a9ae4d68a1c37cc29ce5b5d9ef3d7de575572846592f462bc3",
+      "copied_sha256": "984b92e1b7c9fe2cb2b0650302b270c0b990091e5a4484a512881688612e49bd",
+      "original_bytes": 327
+    },
+    {
+      "file": "dlavm/utils/__init__.py",
+      "original_sha256": "7615864dffbf8fe53766e6b95e20e31ccd217da684288bc883d43ce816afee84",
+      "copied_sha256": "a9054cdbd3d6797b295df2cd28dbfa903bc82131b24846ca7b00315409b436c6",
+      "original_bytes": 94
+    },
+    {
+      "file": "dlavm/utils/fpga_ddr.py",
+      "original_sha256": "3e3f8b4f3f986fe220839d6e8f2d06d09a382fc47e447b04ef24fa8fca92c1b7",
+      "copied_sha256": "a8e63784e3b2ab16696ce9b0a627a208f7b51a0dfe5af1c7c1ec30c9dd47fe90",
+      "original_bytes": 876
+    },
+    {
+      "file": "dlavm/utils/log.py",
+      "original_sha256": "83f218f5903366771d3f4c327dc95d6afda4ff7d48930c701afde0212a76a0d1",
+      "copied_sha256": "fc930708a93c609c4907c321d7bbd19f06f3fc8e12802ae32aca2df23ec191f1",
+      "original_bytes": 524
+    },
+    {
+      "file": "dlavm/utils/prototxt.py",
+      "original_sha256": "c60a3eb04012c4fb83929ca959f4b8e7fd53c446f617a5c148672425d3ae0e70",
+      "copied_sha256": "45f3d6c96af15942067597cfdf03552a9fb08967f236b00b536048fecc9f26dc",
+      "original_bytes": 1547
+    },
+    {
+      "file": "dlavm/utils/std_cout.py",
+      "original_sha256": "f584f64646ca89b9ebf9a587b0a7f2e952e8440a21564533d2b6b061570b7558",
+      "copied_sha256": "9b12783cb1e5e98699ecdeb62a330e9e0e01dacc94155087918af0dec0983ce3",
+      "original_bytes": 1373
+    },
+    {
+      "file": "dlavm/utils/tools.py",
+      "original_sha256": "9cc5a79a657af86330cc0c12739a36ef53bcce5068127dc36ca3e6834a20cbc7",
+      "copied_sha256": "e3dde142bcf20c19161ae697bfe63777f2f09310f45220eb3c14d1855e1531a0",
+      "original_bytes": 4179
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Created by hanjunyi
+"""Explicit build-machine export, not a Demo runtime dependency."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--demo',required=True);args=p.parse_args()
+    demo=Path(args.demo).resolve()
+    if {'dlavm_simtool','MoE_Flow_Release','Qwen3.6-35B-A3B-Quant','qwen35_p023_native16_final_20261201'}.intersection(demo.parts):
+        raise ValueError('Refusing to overwrite legacy project')
+    source=ROOT/'output';manifest=json.loads((source/'model_manifest.json').read_text())
+    if manifest['schema']!='qwen36-dlavm-backend-v1':raise ValueError('Wrong compiler output')
+    destination=demo/'generated';destination.mkdir(parents=True,exist_ok=True)
+    for path in source.iterdir():
+        if path.suffix in ('.h','.json'):shutil.copy2(path,destination/path.name)
+    print('Copied backend headers/manifest to',destination,'; deployment no longer needs Compiler')
+
+if __name__=='__main__':main()

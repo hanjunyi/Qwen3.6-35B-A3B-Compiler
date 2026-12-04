@@ -1,0 +1,28 @@
+Created by hanjunyi
+
+本工程已独立，不需要旧dlavm_simtool、原模型目录或FPGA Demo。
+迁移时复制整个工程，建议不复制build/和generated/，在目标机器重建。
+依赖：Linux、Python>=3.10、NumPy、支持C++17的g++。
+
+在本工程根目录直接运行：
+python3 script/only_hbm/qwen36_moe_gdn_scheme_a.py
+
+默认从本工程configs/qwen36_config.json读取模型配置。
+默认生成到本工程generated/：
+- qwen36_scheme_a.h：40层整网异构调度和LM head入口
+- qwen36_layer00.h至qwen36_layer39.h：单层调度
+- mvm_kernels.h：本地dlavm生成的真实NPU CSR指令
+- model_schedule.json：CPU/NPU划分和地址合同
+- mvm_kernels.json：内核参数与本地相对路径源码指纹
+
+首次运行从本工程dlavm/clib/process.cc和process.h自动构建build/dlavm_support.so。
+编译阶段不运行FPGA、不启动Demo、不加载量化权重、不写旧工程。
+
+可选参数：--config /path/config.json --output /path/new-output
+可选--model只读取目标模型config.json，不是默认依赖。
+
+测试独立迁移：
+python3 -I tests/test_standalone.py
+
+模型函数依次是GDN、full attention、expert、MoE、decoder block、text model，方便和Python推理对照。
+完整说明、许可和当前数值限制见README.md。

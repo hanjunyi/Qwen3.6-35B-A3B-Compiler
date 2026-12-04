@@ -1,0 +1,23 @@
+Created by hanjunyi
+
+正式编译已重做为旧dlavm主线，没有LayerGraph/callback：
+adr算子图 -> transform.infer_type -> backend.build -> get_source
+
+在本工程根目录运行：
+python3 script/only_hbm/qwen36_moe_gdn_scheme_a.py
+
+默认使用configs/qwen36_config.json，默认输出到output/。
+13个NPU子图头含hbm/runtime地址、load_params、CSR step和model_run。
+主子图：qwen36_gdn_projection、qwen36_full_attention_projection、qwen36_moe_gate_up；
+其余为output/router/down/LM head等线性子图。
+CPU边界由Demo host流程显式连接，不伪造全NPU整网图。
+
+开发时导出到Demo：
+python3 compiler/export_demo.py --demo /path/to/Qwen3.6-35B-A3B-FPGA-Demo
+
+Demo部署只使用自己generated/的头，不依赖Compiler。
+Compiler迁移只需本目录，排除archive/build/output后可重新编译。
+依赖Linux、Python>=3.10、NumPy和支持C++17的g++。
+
+测试：python3 -I tests/test_standalone.py
+四个旧工程不修改。当前精度限制见README.md。

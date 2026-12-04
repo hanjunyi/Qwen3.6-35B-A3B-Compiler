@@ -1,0 +1,65 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "input"
+  name: "input::input"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "runtime0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "linear_weight_load_param"
+  name: "weight_hbm::linear_weight_load_param"
+  layer_param{
+    shape: [1024, 2048]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "linear_bn_load_param"
+  name: "weight_hbm::linear_bn_load_param"
+  layer_param{
+    shape: [2048]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xi4"
+  top: "mvm_f16xi4_step_1"
+  bottom: "input"
+  bottom: "linear_weight_load_param"
+  bottom: "linear_bn_load_param"
+  name: "accel_op::mvm_f16xi4_step_1"
+  layer_param{
+    shape: [1, 1, 1024]
+    address: "runtime1"
+    offset: 0
+    relu: False
+    argmax: False
+    out_heads: None
+    ch_head: 128
+  }
+}
+
+layer{
+  type: "output"
+  top: "output"
+  bottom: "mvm_f16xi4_step_1"
+  name: "output::output"
+  layer_param{
+    shape: [1, 1, 1024]
+    address: "runtime1"
+    offset: 0
+  }
+}

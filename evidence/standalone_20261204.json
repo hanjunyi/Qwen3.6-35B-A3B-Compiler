@@ -1,0 +1,30 @@
+{
+  "created_by": "hanjunyi",
+  "status": "PASS",
+  "legacy_source_hashes_verified": 145,
+  "tests": [
+    {
+      "test": "test_standalone.py",
+      "returncode": 0,
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.805s\n\nOK\n"
+    },
+    {
+      "test": "test_compiled_schedule.py",
+      "returncode": 0,
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.003s\n\nOK\n"
+    },
+    {
+      "test": "test_cpu_math.py",
+      "returncode": 0,
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.084s\n\nOK\n"
+    },
+    {
+      "test": "test_layout.py",
+      "returncode": 0,
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.036s\n\nOK\n"
+    }
+  ],
+  "board_inference_rerun": false,
+  "migration_scope": "clean compiler copy without build/generated, no old compiler/model/Demo access; native library rebuilt locally",
+  "header_comparison": "all generated C++ headers byte-identical to pre-refactor products"
+}
