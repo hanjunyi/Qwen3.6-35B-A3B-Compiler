@@ -1,0 +1,5 @@
+# Created by hanjunyi
+__pycache__/
+*.pyc
+build/
+generated/
