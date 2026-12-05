@@ -112,4 +112,12 @@ python3 -I tests/test_standalone.py
 
 测试把工程复制到干净路径，不带已有build/output，禁止访问旧工程、模型和Demo；验证本地导入、backend.build产物和C++头编译。
 
-Demo已完成新头的三组FPGA合成MVM、真实GDN+MoE单层和40层短聊天对接。**此前四层精度门槛仍失败，未放宽阈值，也未启动方案B/C。**
+Demo已完成方案A子图对接；此前四层CPU/FPGA精度门槛仍有失败，不放宽阈值。
+
+## 方案A优化子图（本地未提交）
+
+```bash
+python3 script/only_hbm/qwen36_scheme_a_optimized.py
+```
+
+输出 `output_opt/` 的硬件LM-head argmax图、可选SiLU/mul/down fused专家图，同样经adr/infer_type/backend.build。运行 `compiler/export_demo.py` 会同时复制这些头到Demo/generated_opt；部署不需要Compiler。专家SiLU近似仅可选，不伪称精确。B代码已归档、正式回退A；C未启动。新优化代码不自动提交。

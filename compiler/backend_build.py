@@ -35,6 +35,8 @@ def compile_graph(expr, name, output, input_names, output_names):
     constants = [g for g in module.graph if g['type'] == 'constant']
     def binding(item, label):
         tensor = item['tensor']
+        if hasattr(tensor,'csb_read'):
+            return dict(name=label,register=tensor.csb_read,shape=[int(s) for s in tensor.shape])
         return dict(name=label, symbol=tensor.storage_id,
                     offset=int(tensor.offset), shape=[int(s) for s in tensor.shape],
                     address=module.storage.get_address(tensor.storage_id, tensor.offset),

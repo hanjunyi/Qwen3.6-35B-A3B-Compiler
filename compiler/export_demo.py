@@ -18,6 +18,11 @@ def main():
     destination=demo/'generated';destination.mkdir(parents=True,exist_ok=True)
     for path in source.iterdir():
         if path.suffix in ('.h','.json'):shutil.copy2(path,destination/path.name)
+    optimized=ROOT/'output_opt'
+    if optimized.exists():
+        target=demo/'generated_opt';target.mkdir(parents=True,exist_ok=True)
+        for path in optimized.iterdir():
+            if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
     print('Copied backend headers/manifest to',destination,'; deployment no longer needs Compiler')
 
 if __name__=='__main__':main()
