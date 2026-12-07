@@ -33,6 +33,11 @@ def main():
         target=demo/'generated_c';target.mkdir(parents=True,exist_ok=True)
         for path in device_c.iterdir():
             if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
+    moe=ROOT/'output_moe'
+    if moe.exists():
+        target=demo/'generated_moe';target.mkdir(parents=True,exist_ok=True)
+        for path in moe.iterdir():
+            if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
     print('Copied backend headers/manifest to',destination,'; deployment no longer needs Compiler')
 
 if __name__=='__main__':main()

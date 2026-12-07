@@ -1,0 +1,51 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "left"
+  name: "input::left"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "input"
+  top: "right"
+  name: "input::right"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_1"
+  bottom: "left"
+  bottom: "right"
+  name: "accel_op::elementwise_step_1"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "runtime0"
+    offset: 0
+    mode: 0
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "output"
+  top: "output"
+  bottom: "elementwise_step_1"
+  name: "output::output"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "runtime0"
+    offset: 0
+  }
+}

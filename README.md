@@ -122,7 +122,17 @@ python3 script/only_hbm/qwen36_scheme_a_optimized.py
 
 输出 `output_opt/` 的硬件LM-head argmax图、可选SiLU/mul/down fused专家图，同样经adr/infer_type/backend.build。运行 `compiler/export_demo.py` 会复制这些头到Demo/generated_opt；部署不需要Compiler。专家SiLU近似仅可选。
 
-## 方案C完整GDN算术图（未提交，精度/速度升级未验收）
+## MoE旧版设备累加对照图（新增未提交）
+
+```bash
+python3 script/only_hbm/qwen36_moe_device_sum.py
+```
+
+输出 `output_moe/` 的add2048图、bindings和manifest，同样通过adr/infer_type/backend.build。两个external input用不复用hbm符号，输出独立，runtime按Top8rank顺序重绑定执行。Demo通过residentFP16 BN路由表及本地down图组合调用，不新增模型IR/手写CSR。
+
+`compiler/export_demo.py`同步复制到Demo/generated_moe。Demo必须带generated_moe重建HAL，运行不读Compiler。测试 `python3 -I tests/test_moe_standalone.py`验证干净路径重建及C++头编译。FP16sum不是CPUFP32逐位等价，当前速度不明确胜过batch，保持实验模式；精确prefill合批在Demohost/cache中实现，不需新图。详见Demo/MOE_REMAINING_ALIGNMENT.md。所有新代码不commit/push。
+
+## 方案C完整GDN算术图（用户已提交，精度/速度升级未验收）
 
 ```bash
 python3 script/only_hbm/qwen36_gdn_scheme_c.py

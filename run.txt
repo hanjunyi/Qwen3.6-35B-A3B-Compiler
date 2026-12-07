@@ -19,7 +19,13 @@ Demo部署只使用自己generated/的头，不依赖Compiler。
 Compiler迁移只需本目录，排除archive/build/output后可重新编译。
 依赖Linux、Python>=3.10、NumPy和支持C++17的g++。
 
-完整C的GDN图（未提交，精度/速度升级未验收）：
+可选旧版MoE设备累加图（新增未提交，不是精确batch/性能升级）：
+python3 script/only_hbm/qwen36_moe_device_sum.py
+output_moe/add2048由adr/infer_type/backend.build生成，export_demo会复制到Demo/generated_moe。
+Demo部署需保留generated_moe并重建HAL，不依赖Compiler；测试python3 -I tests/test_moe_standalone.py。
+完整对齐/误差/性能见Demo/MOE_REMAINING_ALIGNMENT.md，新增代码不commit/push。
+
+完整C的GDN图（用户已提交，精度/速度升级未验收）：
 python3 script/only_hbm/qwen36_gdn_scheme_c.py
 输出output_c/6个真实NPU图，包括conv/激活/L2/gates/完整state递推/gatednorm，沿用infer_type/backend.build。
 export_demo会同时复制到Demo/generated_c。默认A不变；C状态/激活近似，host仍负责layout/scaling/dispatch。
