@@ -19,5 +19,11 @@ Demo部署只使用自己generated/的头，不依赖Compiler。
 Compiler迁移只需本目录，排除archive/build/output后可重新编译。
 依赖Linux、Python>=3.10、NumPy和支持C++17的g++。
 
-测试：python3 -I tests/test_standalone.py
-四个旧工程不修改。当前精度限制见README.md。
+完整C的GDN图（未提交，精度/速度升级未验收）：
+python3 script/only_hbm/qwen36_gdn_scheme_c.py
+输出output_c/6个真实NPU图，包括conv/激活/L2/gates/完整state递推/gatednorm，沿用infer_type/backend.build。
+export_demo会同时复制到Demo/generated_c。默认A不变；C状态/激活近似，host仍负责layout/scaling/dispatch。
+C编译迁移测试：python3 -I tests/test_c_standalone.py
+
+A测试：python3 -I tests/test_standalone.py
+四个旧工程不修改。完整分工和当前精度/速度限制见README.md及Demo/C_DEVELOPMENT_LOG.md。

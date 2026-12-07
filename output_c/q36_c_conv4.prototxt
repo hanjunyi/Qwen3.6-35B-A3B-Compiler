@@ -1,0 +1,207 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "hist0"
+  name: "input::hist0"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "tap0_load_param"
+  name: "weight_hbm::tap0_load_param"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_1"
+  bottom: "hist0"
+  bottom: "tap0_load_param"
+  name: "accel_op::elementwise_step_1"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime0"
+    offset: 0
+    mode: 2
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "input"
+  top: "hist1"
+  name: "input::hist1"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "hbm2"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "tap1_load_param"
+  name: "weight_hbm::tap1_load_param"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "hbm3"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_2"
+  bottom: "hist1"
+  bottom: "tap1_load_param"
+  name: "accel_op::elementwise_step_2"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime1"
+    offset: 0
+    mode: 2
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_3"
+  bottom: "elementwise_step_1"
+  bottom: "elementwise_step_2"
+  name: "accel_op::elementwise_step_3"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime2"
+    offset: 0
+    mode: 0
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "input"
+  top: "hist2"
+  name: "input::hist2"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "hbm4"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "tap2_load_param"
+  name: "weight_hbm::tap2_load_param"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "hbm5"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_4"
+  bottom: "hist2"
+  bottom: "tap2_load_param"
+  name: "accel_op::elementwise_step_4"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime0"
+    offset: 0
+    mode: 2
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_5"
+  bottom: "elementwise_step_3"
+  bottom: "elementwise_step_4"
+  name: "accel_op::elementwise_step_5"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime1"
+    offset: 0
+    mode: 0
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "input"
+  top: "raw"
+  name: "input::raw"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "hbm6"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "tap3_load_param"
+  name: "weight_hbm::tap3_load_param"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "hbm7"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_6"
+  bottom: "raw"
+  bottom: "tap3_load_param"
+  name: "accel_op::elementwise_step_6"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime2"
+    offset: 0
+    mode: 2
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_7"
+  bottom: "elementwise_step_5"
+  bottom: "elementwise_step_6"
+  name: "accel_op::elementwise_step_7"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime0"
+    offset: 0
+    mode: 0
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "output"
+  top: "output"
+  bottom: "elementwise_step_7"
+  name: "output::output"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime0"
+    offset: 0
+  }
+}

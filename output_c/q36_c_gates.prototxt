@@ -1,0 +1,188 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "a"
+  name: "input::a"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "dt_load_param"
+  name: "weight_hbm::dt_load_param"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_1"
+  bottom: "a"
+  bottom: "dt_load_param"
+  name: "accel_op::elementwise_step_1"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "runtime0"
+    offset: 0
+    mode: 0
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "softplus_load_param"
+  name: "weight_hbm::softplus_load_param"
+  layer_param{
+    shape: [1536]
+    address: "hbm2"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.activate"
+  top: "activate_step_2"
+  bottom: "elementwise_step_1"
+  bottom: "softplus_load_param"
+  name: "accel_op::activate_step_2"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "runtime1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "negative_rate_load_param"
+  name: "weight_hbm::negative_rate_load_param"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "hbm3"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_3"
+  bottom: "activate_step_2"
+  bottom: "negative_rate_load_param"
+  name: "accel_op::elementwise_step_3"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "runtime0"
+    offset: 0
+    mode: 2
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "exp_load_param"
+  name: "weight_hbm::exp_load_param"
+  layer_param{
+    shape: [1536]
+    address: "hbm4"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.activate"
+  top: "activate_step_4"
+  bottom: "elementwise_step_3"
+  bottom: "exp_load_param"
+  name: "accel_op::activate_step_4"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "runtime1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "input"
+  top: "b"
+  name: "input::b"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "hbm5"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "sigmoid_load_param"
+  name: "weight_hbm::sigmoid_load_param"
+  layer_param{
+    shape: [1536]
+    address: "hbm6"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.activate"
+  top: "activate_step_5"
+  bottom: "b"
+  bottom: "sigmoid_load_param"
+  name: "accel_op::activate_step_5"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "runtime0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "accel.tuple"
+  top: "tuple_step_1_0"
+  top: "tuple_step_1_1"
+  bottom: "activate_step_4"
+  bottom: "activate_step_5"
+  name: "virtual_op::tuple_step_1"
+  layer_param{
+    tuple_step_1_1{
+      shape: [1, 1, 32]
+      address: "runtime0"
+      offset: 0
+    }
+  }
+}
+
+layer{
+  type: "output"
+  top: "output_0"
+  bottom: "tuple_step_1_0"
+  name: "output::output_0"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "runtime1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "output"
+  top: "output_1"
+  bottom: "tuple_step_1_1"
+  name: "output::output_1"
+  layer_param{
+    shape: [1, 1, 32]
+    address: "runtime0"
+    offset: 0
+  }
+}

@@ -114,10 +114,30 @@ python3 -I tests/test_standalone.py
 
 Demo已完成方案A子图对接；此前四层CPU/FPGA精度门槛仍有失败，不放宽阈值。
 
-## 方案A优化子图（本地未提交）
+## 方案A优化子图（用户已验证提交）
 
 ```bash
 python3 script/only_hbm/qwen36_scheme_a_optimized.py
 ```
 
-输出 `output_opt/` 的硬件LM-head argmax图、可选SiLU/mul/down fused专家图，同样经adr/infer_type/backend.build。运行 `compiler/export_demo.py` 会同时复制这些头到Demo/generated_opt；部署不需要Compiler。专家SiLU近似仅可选，不伪称精确。B代码已归档、正式回退A；C未启动。新优化代码不自动提交。
+输出 `output_opt/` 的硬件LM-head argmax图、可选SiLU/mul/down fused专家图，同样经adr/infer_type/backend.build。运行 `compiler/export_demo.py` 会复制这些头到Demo/generated_opt；部署不需要Compiler。专家SiLU近似仅可选。
+
+## 方案C完整GDN算术图（未提交，精度/速度升级未验收）
+
+```bash
+python3 script/only_hbm/qwen36_gdn_scheme_c.py
+```
+
+输出 `output_c/` 的6个真实NPU图：因果conv4、SiLU(sigmoid乘输入)、Q/K L2Norm、beta/decay门控、完整state recurrence、输出gatednorm。每个图明确调用 `transform.infer_type`、`backend.build`，输出旧式hbm/runtime地址、load_params/CSR/model_run。CPU仅负责layout/广播/head对应/幂次范围调整和调度，图之间仍有host传输；不称为单一全设备融合内核。
+
+state/history在HBM双buffer/ring持久维护；32head控制一次/port上传，C++在设备端顺序执行head图，不逐headPythonDMA。NPU仍使用FP16状态和16段激活近似。新增norm `logical_channels`属性默认行为不变，原A图未使用；用常量epsilon通道和幂次范围调整，不使用C1的CPUepsilon修正。
+
+`compiler/export_demo.py`会同时复制output_c到Demo/generated_c。清单包含header指纹、各图真实边界与state区域。Demo构建/运行不需要Compiler。干净路径C编译和C++header检查：
+
+```bash
+python3 -I tests/test_c_standalone.py
+```
+
+完整C功能已接通，长生成正常EOS；真实输入严格精度门槛失败，速度比A慢，不默认启用、不宣称生产验收。详情见Demo/C_DEVELOPMENT_LOG.md。C1早期输出消费者仍可由 `qwen36_gdn_scheme_c1.py`单独生成到output_c1，保留作实验对照。
+
+所有新代码未commit/push，用户统一验证后自行提交。

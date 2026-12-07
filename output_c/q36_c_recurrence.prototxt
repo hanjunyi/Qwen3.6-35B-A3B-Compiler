@@ -1,0 +1,284 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "state"
+  name: "input::state"
+  layer_param{
+    shape: [1, 128, 128]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "input"
+  top: "alpha"
+  name: "input::alpha"
+  layer_param{
+    shape: [1, 128, 128]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_1"
+  bottom: "state"
+  bottom: "alpha"
+  name: "accel_op::elementwise_step_1"
+  layer_param{
+    shape: [1, 128, 128]
+    address: "runtime0"
+    offset: 0
+    mode: 2
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "input"
+  top: "key_column"
+  name: "input::key_column"
+  layer_param{
+    shape: [1, 128, 1]
+    address: "hbm2"
+    offset: 0
+  }
+}
+
+layer{
+  type: "input"
+  top: "value"
+  name: "input::value"
+  layer_param{
+    shape: [1, 1, 128]
+    address: "hbm3"
+    offset: 0
+  }
+}
+
+layer{
+  type: "input"
+  top: "key"
+  name: "input::key"
+  layer_param{
+    shape: [1, 1, 128]
+    address: "hbm4"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.kvcache2hbm"
+  top: "kvcache2hbm_step_2"
+  bottom: "elementwise_step_1"
+  name: "accel_op::kvcache2hbm_step_2"
+  layer_param{
+    shape: [1, 128, 128]
+    address: "hbm_cache0"
+    offset: 0
+    k_mode: False
+    cache_len: 0
+    cache_size: 128
+    split_heads: None
+    csb_burst: None
+    in_head_pack: None
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xf16"
+  top: "mvm_f16xf16_step_3"
+  bottom: "key"
+  bottom: "kvcache2hbm_step_2"
+  name: "accel_op::mvm_f16xf16_step_3"
+  layer_param{
+    shape: [1, 1, 128]
+    address: "runtime1"
+    offset: 0
+    w_trp: False
+    rsqrt_data: 1
+    real_CHin_pre_Head: None
+    heads: [1, 1]
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_4"
+  bottom: "value"
+  bottom: "mvm_f16xf16_step_3"
+  name: "accel_op::elementwise_step_4"
+  layer_param{
+    shape: [1, 1, 128]
+    address: "runtime2"
+    offset: 0
+    mode: 1
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "input"
+  top: "beta"
+  name: "input::beta"
+  layer_param{
+    shape: [1, 1, 128]
+    address: "hbm5"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_5"
+  bottom: "elementwise_step_4"
+  bottom: "beta"
+  name: "accel_op::elementwise_step_5"
+  layer_param{
+    shape: [1, 1, 128]
+    address: "runtime1"
+    offset: 0
+    mode: 2
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "nn.kvcache2hbm"
+  top: "kvcache2hbm_step_6"
+  bottom: "elementwise_step_5"
+  name: "accel_op::kvcache2hbm_step_6"
+  layer_param{
+    shape: [1, 1, 128]
+    address: "hbm_cache1"
+    offset: 0
+    k_mode: False
+    cache_len: 0
+    cache_size: 32
+    split_heads: None
+    csb_burst: None
+    in_head_pack: None
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xf16"
+  top: "mvm_f16xf16_step_7"
+  bottom: "key_column"
+  bottom: "kvcache2hbm_step_6"
+  name: "accel_op::mvm_f16xf16_step_7"
+  layer_param{
+    shape: [1, 128, 128]
+    address: "runtime3"
+    offset: 0
+    w_trp: False
+    rsqrt_data: 1
+    real_CHin_pre_Head: None
+    heads: [1, 1]
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_8"
+  bottom: "elementwise_step_1"
+  bottom: "mvm_f16xf16_step_7"
+  name: "accel_op::elementwise_step_8"
+  layer_param{
+    shape: [1, 128, 128]
+    address: "runtime4"
+    offset: 0
+    mode: 0
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "input"
+  top: "query"
+  name: "input::query"
+  layer_param{
+    shape: [1, 1, 128]
+    address: "hbm6"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.kvcache2hbm"
+  top: "kvcache2hbm_step_9"
+  bottom: "elementwise_step_8"
+  name: "accel_op::kvcache2hbm_step_9"
+  layer_param{
+    shape: [1, 128, 128]
+    address: "hbm_cache2"
+    offset: 0
+    k_mode: False
+    cache_len: 0
+    cache_size: 128
+    split_heads: None
+    csb_burst: None
+    in_head_pack: None
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xf16"
+  top: "mvm_f16xf16_step_10"
+  bottom: "query"
+  bottom: "kvcache2hbm_step_9"
+  name: "accel_op::mvm_f16xf16_step_10"
+  layer_param{
+    shape: [1, 1, 128]
+    address: "runtime2"
+    offset: 0
+    w_trp: False
+    rsqrt_data: 1
+    real_CHin_pre_Head: None
+    heads: [1, 1]
+  }
+}
+
+layer{
+  type: "accel.tuple"
+  top: "tuple_step_1_0"
+  top: "tuple_step_1_1"
+  bottom: "elementwise_step_8"
+  bottom: "mvm_f16xf16_step_10"
+  name: "virtual_op::tuple_step_1"
+  layer_param{
+    tuple_step_1_1{
+      shape: [1, 1, 128]
+      address: "runtime2"
+      offset: 0
+    }
+  }
+}
+
+layer{
+  type: "output"
+  top: "output_0"
+  bottom: "tuple_step_1_0"
+  name: "output::output_0"
+  layer_param{
+    shape: [1, 128, 128]
+    address: "runtime4"
+    offset: 0
+  }
+}
+
+layer{
+  type: "output"
+  top: "output_1"
+  bottom: "tuple_step_1_1"
+  name: "output::output_1"
+  layer_param{
+    shape: [1, 1, 128]
+    address: "runtime2"
+    offset: 0
+  }
+}

@@ -351,8 +351,13 @@ def Norm_v0807(func, args, outputs, attrs):
         feature_out_line_stride = outputs[0].strides[-1]
         feature_out_surface_stride = outputs[0].strides[-2]
 
-    # task function
-    FP20_recip_CH_r = FP32_to_FP20(1/(CHin))
+    # Optional logical dimension for a zero-padded physical row. Default paths
+    # keep their existing mean coefficient; only an explicit model attribute
+    # changes it. This also preserves epsilon semantics unlike gain compensation.
+    logical_channels = attrs.get('logical_channels', CHin)
+    if not isinstance(logical_channels, int) or not 1 <= logical_channels <= CHin:
+        raise ValueError('logical_channels must be within the physical norm width')
+    FP20_recip_CH_r = FP32_to_FP20(1/logical_channels)
     pixel_in=Height
     ch_out=Width_in
     Ln_reg_bias=128

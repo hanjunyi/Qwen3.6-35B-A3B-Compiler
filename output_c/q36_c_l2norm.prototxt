@@ -1,0 +1,53 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "qk_augmented"
+  name: "input::qk_augmented"
+  layer_param{
+    shape: [1, 32, 512]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "l2_gain_load_param"
+  name: "weight_hbm::l2_gain_load_param"
+  layer_param{
+    shape: [1024]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.norm"
+  top: "norm_step_1"
+  bottom: "qk_augmented"
+  bottom: "l2_gain_load_param"
+  name: "accel_op::norm_step_1"
+  layer_param{
+    shape: [1, 32, 512]
+    address: "runtime0"
+    offset: 0
+    moe_dataformat: False
+    head_num: 1
+    logical_channels: 128
+    rms: 1
+  }
+}
+
+layer{
+  type: "output"
+  top: "output"
+  bottom: "norm_step_1"
+  name: "output::output"
+  layer_param{
+    shape: [1, 32, 512]
+    address: "runtime0"
+    offset: 0
+  }
+}
