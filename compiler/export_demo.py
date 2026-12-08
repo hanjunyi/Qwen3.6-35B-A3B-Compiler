@@ -38,6 +38,11 @@ def main():
         target=demo/'generated_moe';target.mkdir(parents=True,exist_ok=True)
         for path in moe.iterdir():
             if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
+    fast=ROOT/'output_gdn_fast'
+    if fast.exists():
+        target=demo/'generated_gdn_fast';target.mkdir(parents=True,exist_ok=True)
+        for path in fast.iterdir():
+            if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
     print('Copied backend headers/manifest to',destination,'; deployment no longer needs Compiler')
 
 if __name__=='__main__':main()

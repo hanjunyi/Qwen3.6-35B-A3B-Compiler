@@ -16,10 +16,10 @@ class Qwen36FPGA(OHBM0807):
     log2_Bank_Step = 28
 
 
-def compile_graph(expr, name, output, input_names, output_names):
+def compile_graph(expr, name, output, input_names, output_names, init_addr=None):
     expr = transform.infer_type(expr, Qwen36FPGA)
     module = backend.build(
-        expr, {'hbm': 0, 'runtime': 0x0e000000}, name, False, 'hpp',
+        expr, {'hbm': 0, 'runtime': 0x0e000000} if init_addr is None else init_addr, name, False, 'hpp',
         {'wt2hbm': False, 'hbm_base': 0, 'ddr_base': 0,
          'addr_dtype': 'uint64_t', 'namespace': True})
     source = module.get_source()

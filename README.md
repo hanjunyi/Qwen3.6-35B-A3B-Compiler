@@ -122,7 +122,19 @@ python3 script/only_hbm/qwen36_scheme_a_optimized.py
 
 输出 `output_opt/` 的硬件LM-head argmax图、可选SiLU/mul/down fused专家图，同样经adr/infer_type/backend.build。运行 `compiler/export_demo.py` 会复制这些头到Demo/generated_opt；部署不需要Compiler。专家SiLU近似仅可选。
 
-## MoE旧版设备累加对照图（新增未提交）
+## GDN阶段合批图（本轮新增未提交）
+
+```bash
+python3 script/only_hbm/qwen36_gdn_stage_batch.py
+```
+
+输出output_gdn_fast的6图：全32headdecay、单headread、全head delta、单headouter、全headupdate、conv→SiLU消费者。全部仍adr/infer_type/backend.build；compile_graph新增可选init_addr，A默认不变，dynamicweight临时显式0x0ef00000。
+
+export_demo复制到Demo/generated_gdn_fast。本轮不改变GDN方程/FP16运算边界，不强制多headF2W（旧源码有索引/锁死问题记录）；通过按阶段合并EW减少START。完整C339→215START，32step输出/state与原Cexact，整网decode0.422→0.592TPS，31ID一致；CPU严格精度门槛原有失败保留，不替换A。
+
+测试 `python3 -I tests/test_gdn_stage_standalone.py`在干净目录重建/编译头；Demo本地头和native源码独立部署。逻辑差异/参考Native16限制见Demo/GDN_SPEEDUP_LOG.md。新代码不commit/push。
+
+## MoE旧版设备累加对照图（用户已提交）
 
 ```bash
 python3 script/only_hbm/qwen36_moe_device_sum.py
