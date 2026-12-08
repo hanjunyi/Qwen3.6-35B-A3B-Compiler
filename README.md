@@ -122,7 +122,19 @@ python3 script/only_hbm/qwen36_scheme_a_optimized.py
 
 输出 `output_opt/` 的硬件LM-head argmax图、可选SiLU/mul/down fused专家图，同样经adr/infer_type/backend.build。运行 `compiler/export_demo.py` 会复制这些头到Demo/generated_opt；部署不需要Compiler。专家SiLU近似仅可选。
 
-## GDN阶段合批图（本轮新增未提交）
+## MTP多token校验图（新增未提交）
+
+```bash
+python3 script/only_hbm/qwen36_mtp_verify.py
+```
+
+生成output_mtp的1..9token finalLN/LMhead共18个真实图，无gather，保留全部hidden/logits行。仍adr/infer_type/backend.build，export_demo复制到Demo/generated_mtp。每行Argmax通过host流式读取计算，不只读取单个R40；参考用户qwen3-8b.py/多token读取函数，但不修改这两份用户参考文件。
+
+Demo新增实际MTP量化FC＋fullattention/MoE层、主模型speculative验证和state回退。默认2草稿，可1..8、可--no-mtp关闭；MTP运行只用本地资产/头。1/2/3/9行deviceLN/LMheadArgmax与单行对拍通过，默认串行target校验保持greedy语义，batch校验仍实验。详情见Demo/MTP_DEVELOPMENT_LOG.md；目前MTP没有提速，不自动提交/push。
+
+`python3 -I tests/test_mtp_standalone.py`验证干净路径重建18图和C++头编译。
+
+## GDN阶段合批图（用户已提交）
 
 ```bash
 python3 script/only_hbm/qwen36_gdn_stage_batch.py

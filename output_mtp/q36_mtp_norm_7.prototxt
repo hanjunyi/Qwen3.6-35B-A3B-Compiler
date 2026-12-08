@@ -1,0 +1,52 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "all_hidden"
+  name: "input::all_hidden"
+  layer_param{
+    shape: [1, 7, 2048]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "norm_load_param"
+  name: "weight_hbm::norm_load_param"
+  layer_param{
+    shape: [4096]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.norm"
+  top: "norm_step_1"
+  bottom: "all_hidden"
+  bottom: "norm_load_param"
+  name: "accel_op::norm_step_1"
+  layer_param{
+    shape: [1, 7, 2048]
+    address: "runtime0"
+    offset: 0
+    moe_dataformat: False
+    head_num: 1
+    rms: 1
+  }
+}
+
+layer{
+  type: "output"
+  top: "output"
+  bottom: "norm_step_1"
+  name: "output::output"
+  layer_param{
+    shape: [1, 7, 2048]
+    address: "runtime0"
+    offset: 0
+  }
+}

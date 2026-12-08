@@ -19,7 +19,13 @@ Demo部署只使用自己generated/的头，不依赖Compiler。
 Compiler迁移只需本目录，排除archive/build/output后可重新编译。
 依赖Linux、Python>=3.10、NumPy和支持C++17的g++。
 
-本轮GDNstage图（新增未提交）：
+本轮MTP多tokenLN/head图（新增未提交）：
+python3 script/only_hbm/qwen36_mtp_verify.py
+1..9行共18图，无gather，export_demo到Demo/generated_mtp；每行Argmax流式读取，不只用R40。
+Demo默认2草稿，可--mtp-steps 1..8，可--no-mtp关闭；MTP资产/运行完全本地。详情Demo/MTP_DEVELOPMENT_LOG.md。
+测试python3 -I tests/test_mtp_standalone.py；不修改用户qwen3-8b.py与server_last_token_2048_qwen3_8b-mtp.h。
+
+GDNstage图（用户已提交）：
 python3 script/only_hbm/qwen36_gdn_stage_batch.py
 输出output_gdn_fast6个真实图，export_demo会复制到Demo/generated_gdn_fast，部署必须带此目录并本地重建HAL。
 完整C算术不改，按stage合批339→215START；整网decode0.422→0.592TPS，31ID一致；CPU精度门槛仍FAIL。

@@ -43,6 +43,11 @@ def main():
         target=demo/'generated_gdn_fast';target.mkdir(parents=True,exist_ok=True)
         for path in fast.iterdir():
             if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
+    mtp=ROOT/'output_mtp'
+    if mtp.exists():
+        target=demo/'generated_mtp';target.mkdir(parents=True,exist_ok=True)
+        for path in mtp.iterdir():
+            if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
     print('Copied backend headers/manifest to',destination,'; deployment no longer needs Compiler')
 
 if __name__=='__main__':main()
