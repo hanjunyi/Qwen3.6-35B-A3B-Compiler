@@ -134,6 +134,16 @@ Demo新增实际MTP量化FC＋fullattention/MoE层、主模型speculative验证�
 
 `python3 -I tests/test_mtp_standalone.py`验证干净路径重建18图和C++头编译。
 
+## 工程5 GDN对齐：K-narrow staged图（新增未提交）
+
+```bash
+python3 script/only_hbm/qwen36_gdn_kn_stage.py
+```
+
+输出output_gdn_kn的6图、bindings_gdn_kn.h和manifest_gdn_kn.json；图表达式与qwen36_gdn_stage_batch.py相同，命名空间改为q36_kn_*避免静态符号冲突，仍走adr/infer_type/backend.build/get_source。export_demo复制到Demo/generated_gdn_kn；新project.py和导出脚本拒绝向工程5/拷贝decode目录写产物。
+
+这是按工程5“冷步供零、暖步窄K搬运”模式做的架构对齐，不导入其冻结AUX二进制/ELF/PDI，也不复现13.733TPS。`manifest_gdn_kn.json`记录active_ports=8、warm_k_carrying_ports=1、expected recurrent START=196、bit_exact_engineering5_port=false、production_promoted=false。Demo的native控制DMA桥实现冷/暖搬运及正零witness，详见Demo/GDN_KN_ALIGNMENT.md。干净路径重建/C++头编译测试：`python3 -I tests/test_gdn_kn_standalone.py`。
+
 ## GDN阶段合批图（用户已提交）
 
 ```bash

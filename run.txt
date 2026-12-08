@@ -25,6 +25,12 @@ python3 script/only_hbm/qwen36_mtp_verify.py
 Demo默认2草稿，可--mtp-steps 1..8，可--no-mtp关闭；MTP资产/运行完全本地。详情Demo/MTP_DEVELOPMENT_LOG.md。
 测试python3 -I tests/test_mtp_standalone.py；不修改用户qwen3-8b.py与server_last_token_2048_qwen3_8b-mtp.h。
 
+工程5对齐K-narrow staged图（新增未提交）：
+python3 script/only_hbm/qwen36_gdn_kn_stage.py
+输出output_gdn_kn6个真实图及bindings/manifest，export_demo到Demo/generated_gdn_kn。
+仍adr/infer_type/backend.build；不导入工程5冻结AUX/ELF/PDI，仅架构对齐，非13.733TPS移植。
+测试python3 -I tests/test_gdn_kn_standalone.py；详情Demo/GDN_KN_ALIGNMENT.md，本轮不commit/push。
+
 GDNstage图（用户已提交）：
 python3 script/only_hbm/qwen36_gdn_stage_batch.py
 输出output_gdn_fast6个真实图，export_demo会复制到Demo/generated_gdn_fast，部署必须带此目录并本地重建HAL。
