@@ -1,0 +1,71 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "vector"
+  name: "input::vector"
+  layer_param{
+    shape: [32, 1, 128]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "input"
+  top: "state"
+  name: "input::state"
+  layer_param{
+    shape: [32, 128, 128]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.kvcache2hbm"
+  top: "kvcache2hbm_step_1"
+  bottom: "state"
+  name: "accel_op::kvcache2hbm_step_1"
+  layer_param{
+    shape: [32, 128, 128]
+    address: "hbm_cache0"
+    offset: 0
+    k_mode: False
+    cache_len: 0
+    cache_size: 128
+    split_heads: None
+    csb_burst: None
+    in_head_pack: None
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xf16"
+  top: "mvm_f16xf16_step_2"
+  bottom: "vector"
+  bottom: "kvcache2hbm_step_1"
+  name: "accel_op::mvm_f16xf16_step_2"
+  layer_param{
+    shape: [32, 1, 128]
+    address: "runtime0"
+    offset: 0
+    w_trp: False
+    rsqrt_data: 1
+    real_CHin_pre_Head: None
+    heads: [32, 1]
+  }
+}
+
+layer{
+  type: "output"
+  top: "output"
+  bottom: "mvm_f16xf16_step_2"
+  name: "output::output"
+  layer_param{
+    shape: [32, 1, 128]
+    address: "runtime0"
+    offset: 0
+  }
+}

@@ -49,6 +49,11 @@ def main():
         target=demo/'generated_gdn_kn';target.mkdir(parents=True,exist_ok=True)
         for path in kn.iterdir():
             if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
+    km=ROOT/'output_gdn_km'
+    if km.exists():
+        target=demo/'generated_gdn_km';target.mkdir(parents=True,exist_ok=True)
+        for path in km.iterdir():
+            if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
     mtp=ROOT/'output_mtp'
     if mtp.exists():
         target=demo/'generated_mtp';target.mkdir(parents=True,exist_ok=True)

@@ -30,6 +30,12 @@ python3 script/only_hbm/qwen36_gdn_kn_stage.py
 输出output_gdn_kn6个真实图及bindings/manifest，export_demo到Demo/generated_gdn_kn。
 仍adr/infer_type/backend.build；不导入工程5冻结AUX/ELF/PDI，仅架构对齐，非13.733TPS移植。
 测试python3 -I tests/test_gdn_kn_standalone.py；详情Demo/GDN_KN_ALIGNMENT.md，本轮不commit/push。
+q36_kn_read/q36_kn_outer的F2W已用csb_burst=True生成CSB_Write_Burst_16(130,...)，部署需带实现该extern的新Demo HAL；诊断展开--gdn-kn-expand-burst，同板A/B tools/compare_gdn_kn_burst.py。
+
+多head GDN F2W试验（新增未提交，失败保留）：
+python3 script/only_hbm/qwen36_gdn_km_stage.py
+生成output_gdn_km的read图＋两张F2W probe图，export_demo到Demo/generated_gdn_km。
+同板F2W字节对拍不等，hidden/state不精确，不用于验收；详情Demo/GDN_KM_FAILURE_LOG.md。
 
 GDNstage图（用户已提交）：
 python3 script/only_hbm/qwen36_gdn_stage_batch.py

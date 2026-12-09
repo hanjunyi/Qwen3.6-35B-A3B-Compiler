@@ -36,7 +36,7 @@ layer{
     cache_len: 0
     cache_size: 128
     split_heads: None
-    csb_burst: None
+    csb_burst: True
     in_head_pack: None
   }
 }

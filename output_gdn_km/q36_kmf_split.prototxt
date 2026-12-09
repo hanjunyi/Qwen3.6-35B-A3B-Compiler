@@ -1,0 +1,43 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "state"
+  name: "input::state"
+  layer_param{
+    shape: [32, 128, 128]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.kvcache2hbm"
+  top: "kvcache2hbm_step_1"
+  bottom: "state"
+  name: "accel_op::kvcache2hbm_step_1"
+  layer_param{
+    shape: [32, 128, 128]
+    address: "hbm_cache0"
+    offset: 0
+    k_mode: False
+    cache_len: 0
+    cache_size: 128
+    split_heads: True
+    csb_burst: None
+    in_head_pack: None
+  }
+}
+
+layer{
+  type: "output"
+  top: "output"
+  bottom: "kvcache2hbm_step_1"
+  name: "output::output"
+  layer_param{
+    shape: [32, 128, 128]
+    address: "hbm_cache0"
+    offset: 0
+  }
+}
