@@ -42,7 +42,7 @@ def main():
     vector = var('vector', [1, 1, 128])
     read = dlavm.nn.mvm_f16xf16(vector, dlavm.nn.vcache2hbm(matrix, cache_size=128,
                                                             csb_burst=True),
-                                rsqrt_data=1, heads=[1, 1])
+                                rsqrt_data=1, heads=[1, 1], csb_burst=True)
     graphs.append(compile_graph(read, 'q36_kn_read', folder,
                                ['vector', 'matrix'], ['result']))
 
@@ -57,7 +57,7 @@ def main():
     delta = var('delta', [1, 1, 128])
     outer = dlavm.nn.mvm_f16xf16(column, dlavm.nn.vcache2hbm(delta, cache_size=32,
                                                               csb_burst=True),
-                                 rsqrt_data=1, heads=[1, 1])
+                                 rsqrt_data=1, heads=[1, 1], csb_burst=True)
     graphs.append(compile_graph(outer, 'q36_kn_outer', folder,
                                ['column', 'delta'], ['outer']))
 

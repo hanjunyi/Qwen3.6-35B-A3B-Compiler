@@ -54,6 +54,7 @@ layer{
     w_trp: False
     rsqrt_data: 1
     real_CHin_pre_Head: None
+    csb_burst: True
     heads: [1, 1]
   }
 }

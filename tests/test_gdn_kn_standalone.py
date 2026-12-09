@@ -30,6 +30,14 @@ class KNCompilerTests(unittest.TestCase):
                      if 'CSB_Write_Burst_16(' in
                      (dest / 'output_gdn_kn' / g['header']).read_text()]
             self.assertEqual(set(burst), {'q36_kn_read', 'q36_kn_outer'})
+            mvm_burst = [g['name'] for g in manifest['graphs']
+                         if 'CSB_Write_Burst_33(' in
+                         (dest / 'output_gdn_kn' / g['header']).read_text()]
+            self.assertEqual(set(mvm_burst), {'q36_kn_read', 'q36_kn_outer'})
+            for name in mvm_burst:
+                header = (dest / 'output_gdn_kn' / (name + '.h')).read_text()
+                self.assertIn('CSB_Write_Burst_33(2,', header)
+                self.assertEqual(header.count('CSB_Write_Burst_33('), 1)
             for name in burst:
                 header = (dest / 'output_gdn_kn' / (name + '.h')).read_text()
                 self.assertIn('CSB_Write_Burst_16(130,', header)
@@ -42,6 +50,7 @@ class KNCompilerTests(unittest.TestCase):
                              'void CSB_Write_Burst_16(uint32_t,uint32_t,uint32_t,uint32_t,uint32_t,'
                              'uint32_t,uint32_t,uint32_t,uint32_t,uint32_t,uint32_t,uint32_t,'
                              'uint32_t,uint32_t,uint32_t,uint32_t,uint32_t){}\n'
+                             + 'void CSB_Write_Burst_33(' + ','.join(['uint32_t'] * 34) + '){}\n' +
                              'uint32_t CSB_Read(HANDLE&,uint32_t){return 1;}\n'
                              'int DDR_Write_bin(HANDLE&,const char*,uint64_t,uint64_t){return 0;}\n'
                              '#include "../output_gdn_kn/bindings_gdn_kn.h"\nint main(){return 0;}\n')

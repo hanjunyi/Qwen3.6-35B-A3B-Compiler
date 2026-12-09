@@ -49,6 +49,7 @@ class MVMF16xF16Attrs(Attrs):
         "w_trp": False,
         "rsqrt_data": ohbm_accel.OHBM.MAX_CH_per_HEAD,
         "real_CHin_pre_Head": None,  # 仅 w_trp=True 时生效，优先级高于 rsqrt_data
+        "csb_burst": None,  # coalesce the contiguous reg2..34 MVM CSR block
     }
 
 

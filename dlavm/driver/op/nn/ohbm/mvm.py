@@ -13,6 +13,10 @@ from .... import ir
 from ....ir import CSB_Write, CSB_Read, While
 from ....basic import Tasks, Ceil, Ceil_Padding
 
+# Compile-time flag for the csb_burst MVM attribute. backend.build lowers one
+# graph at a time, so the atom can read the flag set by its driver.
+_Q36_MVM_CSB_BURST = False
+
 # =============================================================================
 # 基线交付版 2025-02-19（version 20250312，原 tasks_0219）
 # =============================================================================
@@ -754,42 +758,55 @@ def AtomMVMSingleTime_v0323(block, CHin, Hin, Win, CHout_offset, CHout, Hout, Wo
                        ((feature_out_addr & en_log2addr) >> 24) + \
                        ((wt_base_addr & en_log2addr) >> 16)
 
-    block += CSB_Write (2 , CHin                                    )
-    block += CSB_Write (3 , Win                                     )
-    block += CSB_Write (4 , Hin                                     )
-    block += CSB_Write (5 , Wout                                    )
-    block += CSB_Write (6 , Hout                                    )
-    block += CSB_Write (7 , CHout                                   )
-    block += CSB_Write (8 , CHout_offset                            )
-    block += CSB_Write (9 , CHout_Split_Times_minus1                )
-    block += CSB_Write (10, in_addr_low32bits                       )
-    block += CSB_Write (11, wt_addr_low32bits                       )
-    block += CSB_Write (12, wt_bits_in_one_CHout                    )
-    block += CSB_Write (13, out_addr_low32bits                      )
-    block += CSB_Write (14, relu_en                                 )
-    block += CSB_Write (15, onchip_mode                             )
-    block += CSB_Write (16, reg_16                                  )
-    block += CSB_Write (17, reg_17                                  )
-    block += CSB_Write (18, reg_18                                  )
+    if _Q36_MVM_CSB_BURST:
+        values = [CHin, Win, Hin, Wout, Hout, CHout, CHout_offset,
+                  CHout_Split_Times_minus1, in_addr_low32bits, wt_addr_low32bits,
+                  wt_bits_in_one_CHout, out_addr_low32bits, relu_en, onchip_mode,
+                  reg_16, reg_17, reg_18, reg_19_y, reg_20_x, 0,
+                  wt_ch_group_reg, t_quant_block_reg, Last_Group_CHin,
+                  BN_addr_low32bits, reg_26, reg_27, reg_28,
+                  feature_in_surface_stride, feature_in_line_stride,
+                  feature_out_surface_stride, feature_out_line_stride,
+                  ir.Cast(addr_high32bits, "uint32_t"), mode]
+        _a = [_v.simplify() if isinstance(_v, ne.Expr) else _v for _v in values]
+        block += ir.ExternCall("CSB_Write_Burst_33", [2] + _a)
+    else:
+        block += CSB_Write (2 , CHin                                    )
+        block += CSB_Write (3 , Win                                     )
+        block += CSB_Write (4 , Hin                                     )
+        block += CSB_Write (5 , Wout                                    )
+        block += CSB_Write (6 , Hout                                    )
+        block += CSB_Write (7 , CHout                                   )
+        block += CSB_Write (8 , CHout_offset                            )
+        block += CSB_Write (9 , CHout_Split_Times_minus1                )
+        block += CSB_Write (10, in_addr_low32bits                       )
+        block += CSB_Write (11, wt_addr_low32bits                       )
+        block += CSB_Write (12, wt_bits_in_one_CHout                    )
+        block += CSB_Write (13, out_addr_low32bits                      )
+        block += CSB_Write (14, relu_en                                 )
+        block += CSB_Write (15, onchip_mode                             )
+        block += CSB_Write (16, reg_16                                  )
+        block += CSB_Write (17, reg_17                                  )
+        block += CSB_Write (18, reg_18                                  )
 
-    block += CSB_Write (19, reg_19_y                                )
-    block += CSB_Write (20, reg_20_x                                )
-    block += CSB_Write (21, 0                                       )
-    block += CSB_Write (22, wt_ch_group_reg                         )
-    block += CSB_Write (23, t_quant_block_reg                       )
-    block += CSB_Write (24, Last_Group_CHin                         )
+        block += CSB_Write (19, reg_19_y                                )
+        block += CSB_Write (20, reg_20_x                                )
+        block += CSB_Write (21, 0                                       )
+        block += CSB_Write (22, wt_ch_group_reg                         )
+        block += CSB_Write (23, t_quant_block_reg                       )
+        block += CSB_Write (24, Last_Group_CHin                         )
 
-    block += CSB_Write (25, BN_addr_low32bits                       )
-    block += CSB_Write (26, reg_26                                  )
-    block += CSB_Write (27, reg_27                                  )
-    block += CSB_Write (28, reg_28                                  )
-    block += CSB_Write (29, feature_in_surface_stride               )
-    block += CSB_Write (30, feature_in_line_stride                  )
-    block += CSB_Write (31, feature_out_surface_stride              )
-    block += CSB_Write (32, feature_out_line_stride                 )
-    block += CSB_Write (33, ir.Cast(addr_high32bits, "uint32_t")    )
+        block += CSB_Write (25, BN_addr_low32bits                       )
+        block += CSB_Write (26, reg_26                                  )
+        block += CSB_Write (27, reg_27                                  )
+        block += CSB_Write (28, reg_28                                  )
+        block += CSB_Write (29, feature_in_surface_stride               )
+        block += CSB_Write (30, feature_in_line_stride                  )
+        block += CSB_Write (31, feature_out_surface_stride              )
+        block += CSB_Write (32, feature_out_line_stride                 )
+        block += CSB_Write (33, ir.Cast(addr_high32bits, "uint32_t")    )
 
-    block += CSB_Write (34, mode                      )
+        block += CSB_Write (34, mode                      )
     block += While(CSB_Read(1)!=1)
 
 @Tasks.Register("atom.ohbm.nn.mvm_f16xi4", ohbm_accel.OHBM0323)
@@ -2031,6 +2048,8 @@ def AtomMVMSingleTime_v0407(block, CHin, Hin, Win, CHout_offset, CHout, Hout, Wo
 
 @Tasks.Register("ohbm.nn.mvm_f16xf16", ohbm_accel.OHBM0807)
 def MVMF16xF16_v0807(func, args, outputs, attrs):
+    global _Q36_MVM_CSB_BURST
+    _Q36_MVM_CSB_BURST = bool(attrs.get("csb_burst"))
     device = args[0].device
 
     mode = MVMMode.norm
