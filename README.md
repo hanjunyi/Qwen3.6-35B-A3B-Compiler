@@ -156,6 +156,15 @@ python3 script/only_hbm/qwen36_gdn_km_stage.py
 
 同板对拍显示一次32head F2W写入的dynamic-weight layout与现有MVM期待不一致，hidden/state不等；该后端不可用于验收，详见Demo/GDN_KM_FAILURE_LOG.md。不替换c-k-narrow，不设默认，不自动提交/push。
 
+## Full attention NPU 编译探针（新增未提交，PROBE_ONLY）
+
+```bash
+python3 script/only_hbm/qwen36_full_attention_probe.py
+python3 -I tests/test_fa_probe_standalone.py
+```
+
+`compiler/backend_build.py` 新增 `compile_symbolic_graph`（不改 `compile_graph`），处理 `ne.Var` 符号形状。探针用本地 dlavm 的 `rope_qwen`/`kcache2hbm`/`mvm_f16xf16(w_trp=True)`/`softmax` 生成 `output_fa_probe/q36_fa_symbolic.h`：`model_run(HANDLE&, int token, int last_token)` 把位置作为运行时参数，一张动态图覆盖不同 cache 长度；同板/地址尚未接入 Demo，探针形状仍是8b式 head_dim128，Qwen3.6 的 head_dim256/partial RoPE64/输出门/GQA/地址冲突是正式接入前要解决的。详见 Demo/FULL_ATTENTION_NPU_ALIGNMENT.md。未commit/push。
+
 ## GDN阶段合批图（用户已提交）
 
 ```bash

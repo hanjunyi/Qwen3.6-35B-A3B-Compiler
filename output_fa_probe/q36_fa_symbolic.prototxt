@@ -1,0 +1,101 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "q"
+  name: "input::q"
+  layer_param{
+    shape: [16, token, 128]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "pew_load_param"
+  name: "weight_hbm::pew_load_param"
+  layer_param{
+    shape: [512, 2048]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.rope"
+  top: "rope_step_1"
+  bottom: "q"
+  bottom: "pew_load_param"
+  name: "accel_op::rope_step_1"
+  layer_param{
+    shape: [16, token, 128]
+    address: "runtime0"
+    offset: 0
+    mode: 0
+    last_token: last_token
+  }
+}
+
+layer{
+  type: "nn.kvcache2hbm"
+  top: "kvcache2hbm_step_2"
+  bottom: "rope_step_1"
+  name: "accel_op::kvcache2hbm_step_2"
+  layer_param{
+    shape: [16, "(token + last_token)", 128]
+    address: "hbm_cache0"
+    offset: 0
+    k_mode: True
+    cache_len: last_token
+    cache_size: 2048
+    split_heads: None
+    csb_burst: None
+    in_head_pack: None
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xf16"
+  top: "mvm_f16xf16_step_3"
+  bottom: "rope_step_1"
+  bottom: "kvcache2hbm_step_2"
+  name: "accel_op::mvm_f16xf16_step_3"
+  layer_param{
+    shape: [16, token, "(token + last_token)"]
+    address: "runtime1"
+    offset: 0
+    w_trp: True
+    rsqrt_data: 128
+    real_CHin_pre_Head: None
+    csb_burst: None
+  }
+}
+
+layer{
+  type: "nn.softmax"
+  top: "softmax_step_4"
+  bottom: "mvm_f16xf16_step_3"
+  name: "accel_op::softmax_step_4"
+  layer_param{
+    shape: [16, token, "(token + last_token)"]
+    address: "runtime2"
+    offset: 0
+    mask: False
+    auto_mask: True
+    moe_datain: 0
+  }
+}
+
+layer{
+  type: "output"
+  top: "output"
+  bottom: "softmax_step_4"
+  name: "output::output"
+  layer_param{
+    shape: [16, token, "(token + last_token)"]
+    address: "runtime2"
+    offset: 0
+  }
+}

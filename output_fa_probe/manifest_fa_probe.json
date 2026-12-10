@@ -1,0 +1,104 @@
+{
+  "created_by": "hanjunyi",
+  "schema": "q36-fa-probe-v1",
+  "pipeline": "adr -> infer_type -> backend.build -> get_source",
+  "status": "PROBE_ONLY",
+  "production_promoted": false,
+  "symbolic_params": [
+    "token",
+    "last_token"
+  ],
+  "graph": {
+    "name": "q36_fa_symbolic",
+    "header": "q36_fa_symbolic.h",
+    "sha256": "c5ce62c47960555c3fdfd8943b0ce18138e0b0c8998f028e715f0c36f2fe1b17",
+    "inputs": [
+      {
+        "name": "q",
+        "symbol": "hbm0",
+        "offset": 0,
+        "shape": [
+          16,
+          "token",
+          128
+        ],
+        "address": 0,
+        "bytes_per_port": 262144
+      }
+    ],
+    "outputs": [
+      {
+        "name": "probs",
+        "symbol": "runtime2",
+        "offset": 0,
+        "shape": [
+          16,
+          "token",
+          "(token + last_token)"
+        ],
+        "address": 243531776,
+        "bytes_per_port": 8388608
+      }
+    ],
+    "parameters": [
+      {
+        "name": "pew",
+        "symbol": "hbm1",
+        "offset": 0,
+        "shape": [
+          512,
+          2048
+        ],
+        "address": 262144,
+        "bytes_per_port": 65536
+      }
+    ],
+    "storage": {
+      "hbm0": {
+        "address": 0,
+        "bytes_per_port": 262144
+      },
+      "hbm1": {
+        "address": 262144,
+        "bytes_per_port": 65536
+      },
+      "runtime0": {
+        "address": 234881024,
+        "bytes_per_port": 262144
+      },
+      "runtime1": {
+        "address": 235143168,
+        "bytes_per_port": 8388608
+      },
+      "runtime2": {
+        "address": 243531776,
+        "bytes_per_port": 8388608
+      },
+      "hbm_cache0": {
+        "address": 250609664,
+        "bytes_per_port": 262144
+      }
+    },
+    "symbolic": [
+      "token",
+      "last_token"
+    ]
+  },
+  "operator_chain": [
+    "rope_qwen",
+    "kcache2hbm",
+    "mvm_f16xf16(w_trp=True)",
+    "softmax"
+  ],
+  "findings": [
+    "backend.build accepts ne.Var for RoPE last_token and kvcache cache_len",
+    "generated model_run takes (HANDLE&, int token, int last_token)",
+    "storage is allocated at the symbolic upper bound (2048 tokens)",
+    "compile_graph binding metadata needed symbolic shape descriptions"
+  ],
+  "limitations": [
+    "probe shape [16, token, 128] is 8b-style head_dim128; Qwen3.6 uses head_dim256/partial RoPE64/output gate in q_proj",
+    "runtime and hbm_cache addresses here collide with the current Demo layout; not exported or wired",
+    "no V cache, no o_proj, no GQA repeat, no frozen AUX/ELF/PDI import"
+  ]
+}
