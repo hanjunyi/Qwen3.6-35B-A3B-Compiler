@@ -59,6 +59,11 @@ def main():
         target=demo/'generated_fa';target.mkdir(parents=True,exist_ok=True)
         for path in fa.iterdir():
             if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
+    act=ROOT/'output_moe_act'
+    if act.exists():
+        target=demo/'generated_moe_act';target.mkdir(parents=True,exist_ok=True)
+        for path in act.iterdir():
+            if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
     slots=ROOT/'output_fa_slots'
     if slots.exists():
         target=demo/'generated_fa_slots';target.mkdir(parents=True,exist_ok=True)

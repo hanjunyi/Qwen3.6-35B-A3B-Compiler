@@ -61,38 +61,14 @@ layer{
 }
 
 layer{
-  type: "weight_hbm"
-  top: "sigmoid_load_param"
-  name: "weight_hbm::sigmoid_load_param"
-  layer_param{
-    shape: [1536]
-    address: "hbm4"
-    offset: 0
-  }
-}
-
-layer{
-  type: "nn.activate"
-  top: "activate_step_2"
+  type: "nn.elementwise"
+  top: "elementwise_step_2"
+  bottom: "shared"
   bottom: "scalar"
-  bottom: "sigmoid_load_param"
-  name: "accel_op::activate_step_2"
+  name: "accel_op::elementwise_step_2"
   layer_param{
     shape: [1, 1, 2048]
     address: "runtime1"
-    offset: 0
-  }
-}
-
-layer{
-  type: "nn.elementwise"
-  top: "elementwise_step_3"
-  bottom: "shared"
-  bottom: "activate_step_2"
-  name: "accel_op::elementwise_step_3"
-  layer_param{
-    shape: [1, 1, 2048]
-    address: "runtime2"
     offset: 0
     mode: 2
     atten_mask: False
@@ -101,13 +77,13 @@ layer{
 
 layer{
   type: "nn.elementwise"
-  top: "elementwise_step_4"
+  top: "elementwise_step_3"
   bottom: "elementwise_step_1"
-  bottom: "elementwise_step_3"
-  name: "accel_op::elementwise_step_4"
+  bottom: "elementwise_step_2"
+  name: "accel_op::elementwise_step_3"
   layer_param{
     shape: [1, 1, 2048]
-    address: "runtime1"
+    address: "runtime2"
     offset: 0
     mode: 0
     atten_mask: False
@@ -117,11 +93,11 @@ layer{
 layer{
   type: "output"
   top: "output"
-  bottom: "elementwise_step_4"
+  bottom: "elementwise_step_3"
   name: "output::output"
   layer_param{
     shape: [1, 1, 2048]
-    address: "runtime1"
+    address: "runtime2"
     offset: 0
   }
 }

@@ -1,0 +1,90 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "gate"
+  name: "input::gate"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "silu_load_param"
+  name: "weight_hbm::silu_load_param"
+  layer_param{
+    shape: [1536]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.activate"
+  top: "activate_step_1"
+  bottom: "gate"
+  bottom: "silu_load_param"
+  name: "accel_op::activate_step_1"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_2"
+  bottom: "gate"
+  bottom: "activate_step_1"
+  name: "accel_op::elementwise_step_2"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime1"
+    offset: 0
+    mode: 2
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "input"
+  top: "up"
+  name: "input::up"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "hbm2"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_3"
+  bottom: "elementwise_step_2"
+  bottom: "up"
+  name: "accel_op::elementwise_step_3"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime0"
+    offset: 0
+    mode: 2
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "output"
+  top: "output"
+  bottom: "elementwise_step_3"
+  name: "output::output"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime0"
+    offset: 0
+  }
+}

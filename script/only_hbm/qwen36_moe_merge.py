@@ -1,8 +1,9 @@
 # Created by hanjunyi
 """NPU graph for the last MoE-side host arithmetic boundary (audit item 5).
 
-hidden + routed + shared * sigmoid(scalar), including the 16-segment sigmoid
-ACT and the residual adds, in one generated backend.build graph. Same accepted
+hidden + routed + shared * sigmoid(scalar): the residual adds and the multiply
+are in one generated backend.build graph, while the scalar sigmoid stays on the
+host (FP32 exact, broadcast to 2048 channels) to avoid ACT-table drift. Same accepted
 adr -> infer_type -> backend.build -> get_source mainline; generated header owns
 load_params, CSR steps and model_run. No old-project edits.
 """
@@ -30,10 +31,8 @@ def main():
         x.prefix = 'hbm'
         return x
     hidden, routed, shared, scalar = (var(n) for n in ('hidden', 'routed', 'shared', 'scalar'))
-    sigmoid = adr.const_hbm('sigmoid', 'sigmoid_%02lu.bin', [1536], dtype=de.fp16,
-                            ports_occupied=1, device=Qwen36FPGA)
     expression = dlavm.nn.add(dlavm.nn.add(hidden, routed),
-                              dlavm.nn.mul(shared, dlavm.nn.activate(scalar, sigmoid)))
+                              dlavm.nn.mul(shared, scalar))
     graph = compile_graph(expression, 'q36_moe_merge', folder,
                           ['hidden', 'routed', 'shared', 'scalar'], ['output'],
                           init_addr=INIT_ADDR)
@@ -66,12 +65,10 @@ def main():
                 'pipeline': 'adr -> infer_type -> backend.build -> get_source',
                 'status': 'RESEARCH_ONLY', 'production_promoted': False,
                 'graph': graph,
-                'operator_chain': ['elementwise add', 'activate(sigmoid)',
-                                   'elementwise mul', 'elementwise add'],
-                'heads': {'channels': 2048, 'sigmoid_table_bytes': 128},
+                'operator_chain': ['elementwise add', 'elementwise mul', 'elementwise add'],
+                'heads': {'channels': 2048, 'scalar_sigmoid': 'host FP32 exact, broadcast'},
                 'storage_symbols': {'hbm': hbm, 'runtime': runtime},
-                'limitations': ['sigmoid is the 16-segment ACT table, not FP32 sigmoid',
-                                'scalar input is a host broadcast of one value to 2048 channels',
+                'limitations': ['scalar input is the host FP32 sigmoid broadcast to 2048 channels',
                                 'all storage addresses supplied by the Demo bridge']}
     (folder / 'manifest_moe_merge.json').write_text(json.dumps(manifest, indent=2) + '\n')
     print('Compiled MoE merge NPU graph:', folder)
