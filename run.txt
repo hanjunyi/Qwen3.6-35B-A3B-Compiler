@@ -70,3 +70,7 @@ python3 script/only_hbm/qwen36_fa_cumulative.py    # 6步host管理累积cache�
 python3 script/only_hbm/qwen36_moe_merge.py        # 4步MoE residual/gate合并图，Demo --moe-npu-merge
 export_demo.py 复制 output_fa_cumulative/->Demo/generated_fa_cumulative/、output_moe_merge/->Demo/generated_moe_merge/。
 详情 Demo/WAVE13_ALIGNMENT.md；不commit/push。
+
+对齐第十四次（新增未提交）：python3 script/only_hbm/qwen36_fa_slots.py
+按30b QGM_BIND_g_*[slot]架构生成output_fa_slots/10份per-slot attention真图+bindings+manifest(schema q36-fa-slots-v1)，
+export_demo.py复制到Demo/generated_fa_slots/；只作诊断、不改生产桥。细节Demo/WAVE14_ALIGNMENT.md；不commit/push。
