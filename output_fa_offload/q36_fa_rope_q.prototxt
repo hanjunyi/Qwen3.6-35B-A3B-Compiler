@@ -1,0 +1,51 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "in"
+  name: "input::in"
+  layer_param{
+    shape: [16, 1, 128]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "pew_load_param"
+  name: "weight_hbm::pew_load_param"
+  layer_param{
+    shape: [512, 2048]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.rope"
+  top: "rope_step_1"
+  bottom: "in"
+  bottom: "pew_load_param"
+  name: "accel_op::rope_step_1"
+  layer_param{
+    shape: [16, 1, 128]
+    address: "runtime0"
+    offset: 0
+    mode: 0
+    last_token: last_token
+  }
+}
+
+layer{
+  type: "output"
+  top: "output"
+  bottom: "rope_step_1"
+  name: "output::output"
+  layer_param{
+    shape: [16, 1, 128]
+    address: "runtime0"
+    offset: 0
+  }
+}

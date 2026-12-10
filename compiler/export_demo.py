@@ -59,6 +59,11 @@ def main():
         target=demo/'generated_fa';target.mkdir(parents=True,exist_ok=True)
         for path in fa.iterdir():
             if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
+    offload=ROOT/'output_fa_offload'
+    if offload.exists():
+        target=demo/'generated_fa_offload';target.mkdir(parents=True,exist_ok=True)
+        for path in offload.iterdir():
+            if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
     km=ROOT/'output_gdn_km'
     if km.exists():
         target=demo/'generated_gdn_km';target.mkdir(parents=True,exist_ok=True)

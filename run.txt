@@ -57,3 +57,10 @@ C编译迁移测试：python3 -I tests/test_c_standalone.py
 
 A测试：python3 -I tests/test_standalone.py
 四个旧工程不修改。完整分工和当前精度/速度限制见README.md及Demo/C_DEVELOPMENT_LOG.md。
+
+第3节三项CPU算术NPU化（新增未提交，RESEARCH_ONLY）：
+python3 script/only_hbm/qwen36_fa_offload.py
+输出output_fa_offload/五张backend.build真图：q36_fa_qnorm/knorm（512宽pad行+logical_channels=256）、
+q36_fa_rope_q/rope_k（rope_qwen+解析pew表）、q36_fa_gate_mul（8192通道activate+mul）。
+export_demo.py复制到Demo/generated_fa_offload/；独立重建测试python3 -I tests/test_fa_offload_standalone.py。
+Demo用--fa-npu-offload显式开启（默认关闭），细节Demo/GDN_NPU_OFFLOAD_AUDIT.md 3D节；不commit/push。

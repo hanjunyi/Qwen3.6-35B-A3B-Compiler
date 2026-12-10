@@ -1,0 +1,75 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "context"
+  name: "input::context"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "input"
+  top: "gate"
+  name: "input::gate"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "sigmoid_load_param"
+  name: "weight_hbm::sigmoid_load_param"
+  layer_param{
+    shape: [1536]
+    address: "hbm2"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.activate"
+  top: "activate_step_1"
+  bottom: "gate"
+  bottom: "sigmoid_load_param"
+  name: "accel_op::activate_step_1"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_2"
+  bottom: "context"
+  bottom: "activate_step_1"
+  name: "accel_op::elementwise_step_2"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime1"
+    offset: 0
+    mode: 2
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "output"
+  top: "output"
+  bottom: "elementwise_step_2"
+  name: "output::output"
+  layer_param{
+    shape: [1, 1, 8192]
+    address: "runtime1"
+    offset: 0
+  }
+}
