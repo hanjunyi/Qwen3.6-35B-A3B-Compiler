@@ -1,0 +1,210 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "q0"
+  name: "input::q0"
+  layer_param{
+    shape: [16, token, 128]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "input"
+  top: "kc0"
+  name: "input::kc0"
+  layer_param{
+    shape: [2, "(token + last_token)", 128]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xf16"
+  top: "mvm_f16xf16_step_1"
+  bottom: "q0"
+  bottom: "kc0"
+  name: "accel_op::mvm_f16xf16_step_1"
+  layer_param{
+    shape: [16, token, "(token + last_token)"]
+    address: "runtime0"
+    offset: 0
+    w_trp: True
+    rsqrt_data: 256
+    real_CHin_pre_Head: None
+    csb_burst: None
+    heads: [16, 2]
+  }
+}
+
+layer{
+  type: "input"
+  top: "q1"
+  name: "input::q1"
+  layer_param{
+    shape: [16, token, 128]
+    address: "hbm2"
+    offset: 0
+  }
+}
+
+layer{
+  type: "input"
+  top: "kc1"
+  name: "input::kc1"
+  layer_param{
+    shape: [2, "(token + last_token)", 128]
+    address: "hbm3"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xf16"
+  top: "mvm_f16xf16_step_2"
+  bottom: "q1"
+  bottom: "kc1"
+  name: "accel_op::mvm_f16xf16_step_2"
+  layer_param{
+    shape: [16, token, "(token + last_token)"]
+    address: "runtime1"
+    offset: 0
+    w_trp: True
+    rsqrt_data: 256
+    real_CHin_pre_Head: None
+    csb_burst: None
+    heads: [16, 2]
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_3"
+  bottom: "mvm_f16xf16_step_1"
+  bottom: "mvm_f16xf16_step_2"
+  name: "accel_op::elementwise_step_3"
+  layer_param{
+    shape: [16, token, "(token + last_token)"]
+    address: "runtime2"
+    offset: 0
+    mode: 0
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "nn.softmax"
+  top: "softmax_step_4"
+  bottom: "elementwise_step_3"
+  name: "accel_op::softmax_step_4"
+  layer_param{
+    shape: [16, token, "(token + last_token)"]
+    address: "runtime0"
+    offset: 0
+    mask: True
+    auto_mask: False
+    moe_datain: 0
+  }
+}
+
+layer{
+  type: "input"
+  top: "vc0"
+  name: "input::vc0"
+  layer_param{
+    shape: [2, "(token + last_token)", 128]
+    address: "hbm4"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xf16"
+  top: "mvm_f16xf16_step_5"
+  bottom: "softmax_step_4"
+  bottom: "vc0"
+  name: "accel_op::mvm_f16xf16_step_5"
+  layer_param{
+    shape: [16, token, 128]
+    address: "runtime3"
+    offset: 0
+    w_trp: False
+    rsqrt_data: 1
+    real_CHin_pre_Head: None
+    csb_burst: None
+    heads: [16, 2]
+  }
+}
+
+layer{
+  type: "input"
+  top: "vc1"
+  name: "input::vc1"
+  layer_param{
+    shape: [2, "(token + last_token)", 128]
+    address: "hbm5"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.mvm_f16xf16"
+  top: "mvm_f16xf16_step_6"
+  bottom: "softmax_step_4"
+  bottom: "vc1"
+  name: "accel_op::mvm_f16xf16_step_6"
+  layer_param{
+    shape: [16, token, 128]
+    address: "runtime4"
+    offset: 0
+    w_trp: False
+    rsqrt_data: 1
+    real_CHin_pre_Head: None
+    csb_burst: None
+    heads: [16, 2]
+  }
+}
+
+layer{
+  type: "accel.tuple"
+  top: "tuple_step_1_0"
+  top: "tuple_step_1_1"
+  bottom: "mvm_f16xf16_step_5"
+  bottom: "mvm_f16xf16_step_6"
+  name: "virtual_op::tuple_step_1"
+  layer_param{
+    tuple_step_1_1{
+      shape: [16, token, 128]
+      address: "runtime4"
+      offset: 0
+    }
+  }
+}
+
+layer{
+  type: "output"
+  top: "output_0"
+  bottom: "tuple_step_1_0"
+  name: "output::output_0"
+  layer_param{
+    shape: [16, token, 128]
+    address: "runtime3"
+    offset: 0
+  }
+}
+
+layer{
+  type: "output"
+  top: "output_1"
+  bottom: "tuple_step_1_1"
+  name: "output::output_1"
+  layer_param{
+    shape: [16, token, 128]
+    address: "runtime4"
+    offset: 0
+  }
+}

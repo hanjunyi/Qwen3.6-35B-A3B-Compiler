@@ -1,0 +1,127 @@
+# Created by hanjunyi
+name: "main"
+
+layer{
+  type: "input"
+  top: "hidden"
+  name: "input::hidden"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "hbm0"
+    offset: 0
+  }
+}
+
+layer{
+  type: "input"
+  top: "routed"
+  name: "input::routed"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "hbm1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_1"
+  bottom: "hidden"
+  bottom: "routed"
+  name: "accel_op::elementwise_step_1"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "runtime0"
+    offset: 0
+    mode: 0
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "input"
+  top: "shared"
+  name: "input::shared"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "hbm2"
+    offset: 0
+  }
+}
+
+layer{
+  type: "input"
+  top: "scalar"
+  name: "input::scalar"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "hbm3"
+    offset: 0
+  }
+}
+
+layer{
+  type: "weight_hbm"
+  top: "sigmoid_load_param"
+  name: "weight_hbm::sigmoid_load_param"
+  layer_param{
+    shape: [1536]
+    address: "hbm4"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.activate"
+  top: "activate_step_2"
+  bottom: "scalar"
+  bottom: "sigmoid_load_param"
+  name: "accel_op::activate_step_2"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "runtime1"
+    offset: 0
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_3"
+  bottom: "shared"
+  bottom: "activate_step_2"
+  name: "accel_op::elementwise_step_3"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "runtime2"
+    offset: 0
+    mode: 2
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "nn.elementwise"
+  top: "elementwise_step_4"
+  bottom: "elementwise_step_1"
+  bottom: "elementwise_step_3"
+  name: "accel_op::elementwise_step_4"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "runtime1"
+    offset: 0
+    mode: 0
+    atten_mask: False
+  }
+}
+
+layer{
+  type: "output"
+  top: "output"
+  bottom: "elementwise_step_4"
+  name: "output::output"
+  layer_param{
+    shape: [1, 1, 2048]
+    address: "runtime1"
+    offset: 0
+  }
+}

@@ -64,3 +64,9 @@ python3 script/only_hbm/qwen36_fa_offload.py
 q36_fa_rope_q/rope_k（rope_qwen+解析pew表）、q36_fa_gate_mul（8192通道activate+mul）。
 export_demo.py复制到Demo/generated_fa_offload/；独立重建测试python3 -I tests/test_fa_offload_standalone.py。
 Demo用--fa-npu-offload显式开启（默认关闭），细节Demo/GDN_NPU_OFFLOAD_AUDIT.md 3D节；不commit/push。
+
+对齐第十三次（新增未提交）：
+python3 script/only_hbm/qwen36_fa_cumulative.py    # 6步host管理累积cache图，RESEARCH_ONLY/proven=false
+python3 script/only_hbm/qwen36_moe_merge.py        # 4步MoE residual/gate合并图，Demo --moe-npu-merge
+export_demo.py 复制 output_fa_cumulative/->Demo/generated_fa_cumulative/、output_moe_merge/->Demo/generated_moe_merge/。
+详情 Demo/WAVE13_ALIGNMENT.md；不commit/push。

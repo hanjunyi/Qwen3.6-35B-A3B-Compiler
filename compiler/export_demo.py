@@ -59,6 +59,16 @@ def main():
         target=demo/'generated_fa';target.mkdir(parents=True,exist_ok=True)
         for path in fa.iterdir():
             if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
+    merge=ROOT/'output_moe_merge'
+    if merge.exists():
+        target=demo/'generated_moe_merge';target.mkdir(parents=True,exist_ok=True)
+        for path in merge.iterdir():
+            if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
+    cumulative=ROOT/'output_fa_cumulative'
+    if cumulative.exists():
+        target=demo/'generated_fa_cumulative';target.mkdir(parents=True,exist_ok=True)
+        for path in cumulative.iterdir():
+            if path.suffix in ('.h','.json'):shutil.copy2(path,target/path.name)
     offload=ROOT/'output_fa_offload'
     if offload.exists():
         target=demo/'generated_fa_offload';target.mkdir(parents=True,exist_ok=True)
