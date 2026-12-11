@@ -206,3 +206,7 @@ python3 -I tests/test_c_standalone.py
 完整C功能已接通，长生成正常EOS；真实输入严格精度门槛失败，速度比A慢，不默认启用、不宣称生产验收。详情见Demo/C_DEVELOPMENT_LOG.md。C1早期输出消费者仍可由 `qwen36_gdn_scheme_c1.py`单独生成到output_c1，保留作实验对照。
 
 所有新代码未commit/push，用户统一验证后自行提交。
+
+## Compiler 图地址驱动的专家链特征复用（新增未提交）
+
+`script/only_hbm/qwen36_feature_reuse.py` 从 `output/model_manifest.json` 的 `qwen36_linear_2048_256` 输入符号导出 `output_feature_reuse/q36_feature_reuse.h` 与 manifest；`compiler/export_demo.py` 导出到 Demo `generated_feature_reuse/`。主线仍是 adr -> infer_type -> backend.build -> get_source，无新 IR/手写 CSR。Demo 侧实测 decode +4.6%，详见 Demo 的 WAVE29_FEATURE_REUSE.md；契约 `tests/test_feature_reuse_standalone.py`。

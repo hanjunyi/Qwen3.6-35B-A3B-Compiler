@@ -77,3 +77,7 @@ export_demo.py复制到Demo/generated_fa_slots/；只作诊断、不改生产桥
 
 MoE对齐第十七次（新增未提交）：python3 script/only_hbm/qwen36_moe_act.py 生成output_moe_act/真图(activate+mul+mul)，export到Demo/generated_moe_act/；
 qwen36_moe_merge.py去掉activate(sigmoid)改为host精确sigmoid广播(3步elementwise)。细节Demo/WAVE17_MOE_ALIGNMENT.md；不commit/push。
+
+## Compiler 图地址驱动的专家链特征复用（新增未提交）
+
+`script/only_hbm/qwen36_feature_reuse.py` 从 `output/model_manifest.json` 的 `qwen36_linear_2048_256` 输入符号导出 `output_feature_reuse/q36_feature_reuse.h` 与 manifest；`compiler/export_demo.py` 导出到 Demo `generated_feature_reuse/`。主线仍是 adr -> infer_type -> backend.build -> get_source，无新 IR/手写 CSR。Demo 侧实测 decode +4.6%，详见 Demo 的 WAVE29_FEATURE_REUSE.md；契约 `tests/test_feature_reuse_standalone.py`。
